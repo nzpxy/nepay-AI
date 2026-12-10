@@ -1,2 +1,2 @@
-# nepay-AI
+# nzpxy AI
  My personal AI assistant
