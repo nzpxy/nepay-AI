@@ -1,30 +1,252 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090d18">
-  <title>nzpxy AI</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #090d18;
-      color: white;
-      font-family: Arial, sans-serif;
-      display: grid;
-      place-items: center;
-    }
-    h1 { font-size: 42px; }
-    span { color: #8b7cff; }
-    p { color: #aab1c5; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#212121">
+<title>nzpxy AI</title>
+
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{
+ margin:0;background:#212121;color:#ececec;
+ font-family:Arial,Helvetica,sans-serif;
+ height:100dvh;overflow:hidden
+}
+button,input{font:inherit}
+.app{display:flex;height:100dvh}
+.sidebar{
+ width:260px;background:#171717;padding:16px;
+ display:flex;flex-direction:column;gap:18px;
+ transition:.25s;flex-shrink:0
+}
+.brand{font-size:23px;font-weight:800;letter-spacing:-1px;padding:10px}
+.brand span{color:#a78bfa}
+.newchat{
+ background:#252525;border:1px solid #393939;
+ color:white;padding:13px;border-radius:12px;
+ text-align:left;cursor:pointer
+}
+.newchat:hover,.history button:hover{background:#303030}
+.history{display:flex;flex-direction:column;gap:5px}
+.history-title{font-size:12px;color:#888;padding:8px}
+.history button{
+ background:transparent;color:#ccc;border:0;
+ padding:11px;border-radius:9px;text-align:left;
+ cursor:pointer;overflow:hidden;text-overflow:ellipsis
+}
+.side-bottom{margin-top:auto;color:#888;font-size:12px;padding:10px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{
+ height:62px;display:flex;align-items:center;
+ padding:0 22px;border-bottom:1px solid #303030;
+ gap:14px
+}
+.menu{
+ border:0;background:transparent;color:white;
+ font-size:22px;cursor:pointer
+}
+.top-title{font-weight:700}
+.online{margin-left:auto;color:#9bdbb0;font-size:12px}
+.messages{
+ flex:1;overflow-y:auto;padding:30px 18px 150px;
+ display:flex;flex-direction:column;align-items:center
+}
+.welcome{margin:auto;text-align:center;max-width:600px}
+.welcome h1{font-size:36px;letter-spacing:-1.5px}
+.welcome p{color:#999}
+.welcome span{color:#a78bfa}
+.message{
+ width:min(100%,760px);padding:15px 18px;
+ margin:8px 0;border-radius:18px;
+ line-height:1.65;white-space:pre-wrap;
+ animation:appear .25s ease
+}
+.user{background:#303030;align-self:flex-end;max-width:80%}
+.bot{align-self:center}
+.bot-label{color:#b5a4ff;font-size:12px;font-weight:bold;margin-bottom:6px}
+@keyframes appear{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.typing{color:#aaa;padding:15px;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.composer-area{
+ position:absolute;bottom:0;left:260px;right:0;
+ padding:18px 20px 22px;
+ background:linear-gradient(transparent,#212121 22%)
+}
+.composer{
+ max-width:760px;margin:auto;background:#303030;
+ border:1px solid #484848;border-radius:25px;
+ padding:9px 12px;display:flex;align-items:center;gap:10px
+}
+.composer:focus-within{border-color:#777}
+#prompt{
+ flex:1;background:transparent;border:0;outline:0;
+ color:white;padding:10px;min-width:0;font-size:16px
+}
+#send{
+ width:40px;height:40px;border:0;border-radius:50%;
+ background:#a78bfa;color:#171717;font-size:20px;
+ cursor:pointer;font-weight:bold
+}
+#send:hover{background:#c4b5fd}
+.disclaimer{
+ max-width:760px;margin:10px auto 0;
+ color:#888;font-size:11px;text-align:center
+}
+.sidebar.closed{width:0;padding:0;overflow:hidden}
+@media(max-width:650px){
+ .sidebar{position:absolute;z-index:5;height:100%;box-shadow:8px 0 30px #0008}
+ .sidebar.closed{width:0}
+ .composer-area{left:0;padding:12px 12px 18px}
+ .topbar{padding:0 14px}
+ .messages{padding:20px 12px 140px}
+ .welcome h1{font-size:29px}
+}
+</style>
 </head>
+
 <body>
-  <main>
-    <h1>nzpxy <span>AI</span></h1>
-    <p>Your personal AI assistant.</p>
-  </main>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+ <div class="brand">nzpxy <span>AI</span></div>
+ <button class="newchat" id="newChat">＋ New chat</button>
+ <div>
+  <div class="history-title">RECENT CHATS</div>
+  <div class="history" id="history"></div>
+ </div>
+ <div class="side-bottom">NZPXY AI · Your personal assistant</div>
+</aside>
+
+<main class="main">
+ <header class="topbar">
+  <button class="menu" id="menu">☰</button>
+  <div class="top-title">nzpxy AI</div>
+  <div class="online">● ONLINE</div>
+ </header>
+
+ <section class="messages" id="messages">
+  <div class="welcome" id="welcome">
+   <h1>Hey! I'm <span>nzpxy AI.</span></h1>
+   <p>What can I help you with today?</p>
+  </div>
+ </section>
+
+ <div class="composer-area">
+  <form class="composer" id="chatForm">
+   <input id="prompt" placeholder="Message nzpxy AI..." autocomplete="off">
+   <button id="send" type="submit">↑</button>
+  </form>
+  <div class="disclaimer">nzpxy AI can make mistakes. Check important information.</div>
+ </div>
+</main>
+</div>
+
+<script>
+const messages=document.getElementById("messages");
+const promptBox=document.getElementById("prompt");
+const historyBox=document.getElementById("history");
+const sidebar=document.getElementById("sidebar");
+let chats=[];
+let currentChat=[];
+
+function addMessage(text,who){
+ const welcome=document.getElementById("welcome");
+ if(welcome)welcome.remove();
+
+ const bubble=document.createElement("div");
+ bubble.className="message "+who;
+
+ if(who==="bot"){
+  const label=document.createElement("div");
+  label.className="bot-label";
+  label.textContent="nzpxy AI";
+  bubble.appendChild(label);
+ }
+ const content=document.createElement("div");
+ content.textContent=text;
+ bubble.appendChild(content);
+ messages.appendChild(bubble);
+ messages.scrollTop=messages.scrollHeight;
+}
+
+function saveChat(){
+ if(currentChat.length===1){
+  const title=currentChat[0].text.slice(0,28);
+  const item=document.createElement("button");
+  item.textContent=title;
+  item.onclick=()=>{
+   messages.innerHTML="";
+   currentChat.forEach(m=>addMessage(m.text,m.who));
+  };
+  historyBox.prepend(item);
+ }
+}
+
+function newChat(){
+ currentChat=[];
+ messages.innerHTML=`
+ <div class="welcome" id="welcome">
+ <h1>Hey! I'm <span>nzpxy AI.</span></h1>
+ <p>What can I help you with today?</p>
+ </div>`;
+ promptBox.focus();
+}
+
+function replyTo(text){
+ const lower=text.toLowerCase();
+
+ if(lower.includes("who created")||lower.includes("who made you"))
+  return "I WAS CREATED BY NZPXY! 🚀";
+
+ if(lower.includes("hello")||lower.includes("hi"))
+  return "Hey! 👋 I'm nzpxy AI. What would you like to do today?";
+
+ if(lower.includes("your name"))
+  return "I'm nzpxy AI, your personal AI assistant!";
+
+ if(lower.includes("time"))
+  return "The time on your device is "+new Date().toLocaleTimeString();
+
+ if(lower.includes("date")||lower.includes("today"))
+  return "Today's date is "+new Date().toLocaleDateString();
+
+ return "I'm currently running in demo mode! My real AI brain is the next upgrade. 🧠";
+}
+
+document.getElementById("chatForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const text=promptBox.value.trim();
+ if(!text)return;
+
+ promptBox.value="";
+ currentChat.push({text,who:"user"});
+ addMessage(text,"user");
+ saveChat();
+
+ const typing=document.createElement("div");
+ typing.className="typing";
+ typing.textContent="nzpxy AI is thinking...";
+ messages.appendChild(typing);
+ messages.scrollTop=messages.scrollHeight;
+
+ setTimeout(()=>{
+  typing.remove();
+  const answer=replyTo(text);
+  currentChat.push({text:answer,who:"bot"});
+  addMessage(answer,"bot");
+ },500);
+});
+
+document.getElementById("newChat").onclick=newChat;
+document.getElementById("menu").onclick=()=>{
+ sidebar.classList.toggle("closed");
+};
+</script>
 </body>
 </html>
