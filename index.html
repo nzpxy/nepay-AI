@@ -1,21 +1,22 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#212121">
+<meta name="theme-color" content="#050608">
 <title>NZPXY AI</title>
 
 <style>
 :root {
-  --bg:#212121;
-  --side:#171717;
-  --panel:#303030;
-  --border:#383838;
-  --text:#eeeeee;
-  --muted:#999999;
-  --accent:#a78bfa;
+  --bg:#050608;
+  --side:#080a0e;
+  --panel:#111720;
+  --border:#1b2938;
+  --text:#f5faff;
+  --muted:#9aadc2;
+  --accent:#38bdf8;
 }
 
 * { box-sizing:border-box; }
@@ -24,13 +25,12 @@ body {
   margin:0;
   background:var(--bg);
   color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
+  font-family:Arial,Coolvetica,sans-serif;
   height:100dvh;
   overflow:hidden;
 }
 
 button,input { font:inherit; }
-
 button { cursor:pointer; }
 
 .app {
@@ -43,7 +43,8 @@ button { cursor:pointer; }
 .sidebar {
   width:265px;
   background:var(--side);
-  padding:15px;
+  border-right:1px solid var(--border);
+  padding:16px;
   display:flex;
   flex-direction:column;
   flex-shrink:0;
@@ -51,45 +52,88 @@ button { cursor:pointer; }
   z-index:5;
 }
 
+.brand-area {
+  text-align:center;
+  padding:12px 5px 22px;
+}
+
+.logo {
+  width:75px;
+  height:75px;
+  margin:0 auto 12px;
+  border:2px solid var(--accent);
+  border-radius:24px;
+  display:grid;
+  place-items:center;
+  font-size:48px;
+  font-weight:900;
+  font-style:italic;
+  color:white;
+  text-shadow:0 0 15px var(--accent);
+  box-shadow:0 0 22px color-mix(in srgb,var(--accent) 35%,transparent);
+  transform:rotate(-5deg);
+}
+
 .brand {
-  font-size:24px;
-  font-weight:800;
-  padding:12px;
+  font-size:25px;
+  font-weight:900;
   letter-spacing:-1px;
 }
 
 .brand span { color:var(--accent); }
 
-.newchat,.settings-btn {
-  padding:13px;
-  border:1px solid var(--border);
-  background:transparent;
-  color:var(--text);
-  border-radius:12px;
-  text-align:left;
-  margin-bottom:10px;
+.tagline {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:6px;
 }
 
-.newchat:hover,.settings-btn:hover {
-  background:#303030;
+.newchat,.settings-btn {
+  width:100%;
+  padding:13px;
+  border-radius:12px;
+  margin-bottom:10px;
+  text-align:left;
+  color:var(--text);
+  border:1px solid var(--border);
+  background:transparent;
+  transition:.2s;
+}
+
+.newchat {
+  background:var(--accent);
+  color:#031019;
+  border:0;
+  font-weight:bold;
+  box-shadow:0 0 16px color-mix(in srgb,var(--accent) 25%,transparent);
+}
+
+.newchat:hover {
+  filter:brightness(1.15);
+}
+
+.settings-btn:hover,.history button:hover {
+  background:var(--panel);
 }
 
 .history-title {
   color:var(--muted);
   font-size:11px;
-  padding:15px 8px 8px;
+  font-weight:bold;
+  padding:18px 8px 9px;
+  letter-spacing:1px;
 }
 
 .history {
   display:flex;
   flex-direction:column;
   gap:4px;
-  overflow:auto;
+  overflow-y:auto;
 }
 
 .history button {
   background:transparent;
-  color:#ccc;
+  color:#cbd5e1;
   border:0;
   padding:11px;
   border-radius:9px;
@@ -99,13 +143,12 @@ button { cursor:pointer; }
   text-overflow:ellipsis;
 }
 
-.history button:hover { background:#303030; }
-
 .side-bottom {
   margin-top:auto;
-  display:flex;
-  flex-direction:column;
-  gap:8px;
+  border-top:1px solid var(--border);
+  padding-top:14px;
+  color:var(--muted);
+  font-size:12px;
 }
 
 .sidebar.closed {
@@ -122,6 +165,9 @@ button { cursor:pointer; }
   display:flex;
   flex-direction:column;
   position:relative;
+  background:
+    radial-gradient(ellipse at 50% 35%,#06213a 0%,transparent 65%),
+    var(--bg);
 }
 
 .topbar {
@@ -131,29 +177,35 @@ button { cursor:pointer; }
   padding:0 22px;
   gap:15px;
   border-bottom:1px solid var(--border);
+  flex-shrink:0;
 }
 
 .menu {
   background:transparent;
   color:white;
   border:0;
-  font-size:22px;
+  font-size:23px;
 }
 
-.top-title { font-weight:bold; }
+.top-title {
+  font-weight:800;
+  font-size:17px;
+}
+
+.top-title span { color:var(--accent); }
 
 .status {
   margin-left:auto;
-  color:#9bdbb0;
+  color:#4ade80;
   font-size:12px;
 }
 
-/* CHAT */
+/* MESSAGES */
 
 .messages {
   flex:1;
   overflow-y:auto;
-  padding:30px 18px 150px;
+  padding:30px 18px 155px;
   display:flex;
   flex-direction:column;
 }
@@ -161,6 +213,17 @@ button { cursor:pointer; }
 .welcome {
   margin:auto;
   text-align:center;
+  max-width:650px;
+  padding:20px;
+}
+
+.welcome-logo {
+  font-size:90px;
+  font-weight:900;
+  font-style:italic;
+  color:white;
+  text-shadow:0 0 15px var(--accent),0 0 35px var(--accent);
+  margin-bottom:15px;
 }
 
 .welcome h1 {
@@ -168,9 +231,14 @@ button { cursor:pointer; }
   letter-spacing:-1.5px;
 }
 
-.welcome span { color:var(--accent); }
+.welcome h1 span {
+  color:var(--accent);
+}
 
-.welcome p { color:var(--muted); }
+.welcome p {
+  color:var(--muted);
+  font-size:18px;
+}
 
 .message {
   width:min(100%,760px);
@@ -183,6 +251,7 @@ button { cursor:pointer; }
 
 .user {
   background:var(--panel);
+  border:1px solid var(--border);
   border-radius:20px;
   max-width:min(80%,760px);
   align-self:flex-end;
@@ -208,7 +277,7 @@ button { cursor:pointer; }
 
 .typing {
   display:flex;
-  gap:5px;
+  gap:6px;
   padding:15px;
   align-self:center;
 }
@@ -228,7 +297,7 @@ button { cursor:pointer; }
   to { opacity:.3; transform:translateY(-5px); }
 }
 
-/* INPUT */
+/* COMPOSER */
 
 .composer-area {
   position:absolute;
@@ -243,16 +312,18 @@ button { cursor:pointer; }
   max-width:760px;
   margin:auto;
   background:var(--panel);
-  border:1px solid #484848;
+  border:1px solid var(--border);
   border-radius:25px;
   padding:9px 12px;
   display:flex;
   align-items:center;
   gap:10px;
+  transition:.2s;
 }
 
 .composer:focus-within {
   border-color:var(--accent);
+  box-shadow:0 0 15px color-mix(in srgb,var(--accent) 20%,transparent);
 }
 
 #prompt {
@@ -272,10 +343,13 @@ button { cursor:pointer; }
   border:0;
   border-radius:50%;
   background:var(--accent);
-  color:#171717;
-  font-size:22px;
+  color:#031019;
+  font-size:23px;
   font-weight:bold;
+  box-shadow:0 0 18px color-mix(in srgb,var(--accent) 40%,transparent);
 }
+
+#send:hover { filter:brightness(1.2); }
 
 .disclaimer {
   max-width:760px;
@@ -291,13 +365,13 @@ button { cursor:pointer; }
   position:absolute;
   z-index:10;
   right:18px;
-  top:70px;
-  width:min(300px,calc(100% - 36px));
-  background:#252525;
-  border:1px solid #444;
+  top:72px;
+  width:min(310px,calc(100% - 36px));
+  background:#101720;
+  border:1px solid var(--border);
   border-radius:16px;
   padding:18px;
-  box-shadow:0 15px 45px #0008;
+  box-shadow:0 15px 45px #000b;
   display:none;
 }
 
@@ -318,10 +392,15 @@ button { cursor:pointer; }
 }
 
 .colour {
-  width:35px;
-  height:35px;
+  width:36px;
+  height:36px;
   border-radius:50%;
-  border:2px solid white;
+  border:2px solid #ffffff88;
+}
+
+.colour:focus {
+  outline:2px solid white;
+  outline-offset:3px;
 }
 
 .close-settings {
@@ -329,9 +408,11 @@ button { cursor:pointer; }
   border:0;
   padding:10px 16px;
   border-radius:10px;
-  color:#171717;
+  color:#031019;
   font-weight:bold;
 }
+
+/* MOBILE */
 
 @media(max-width:650px) {
   .sidebar {
@@ -345,69 +426,97 @@ button { cursor:pointer; }
   .topbar { padding:0 14px; }
   .messages { padding:20px 12px 140px; }
   .welcome h1 { font-size:29px; }
+  .welcome p { font-size:15px; }
+  .welcome-logo { font-size:70px; }
   .composer-area { padding:12px 12px 18px; }
 }
 </style>
 </head>
 
 <body>
+
 <div class="app">
 
 <aside class="sidebar" id="sidebar">
-  <div class="brand">nzpxy <span>AI</span></div>
+
+  <div class="brand-area">
+    <div class="logo">N</div>
+    <div class="brand">NZPXY <span>AI</span></div>
+    <div class="tagline">Smarter. Faster. Yours.</div>
+  </div>
 
   <button class="newchat" id="newChat">＋ New chat</button>
+
+  <button class="settings-btn" id="openSettings">
+    ◉ Customize appearance
+  </button>
 
   <div class="history-title">RECENT CHATS</div>
   <div class="history" id="history"></div>
 
   <div class="side-bottom">
-    <button class="settings-btn" id="openSettings">⚙ Customize appearance</button>
-    <div style="font-size:12px;color:#888;padding:8px">
-      NZPXY AI · Your personal assistant
-    </div>
+    <strong style="color:white">✦ NZPXY <span style="color:var(--accent)">AI</span></strong>
+    <div style="margin-top:5px">Your personal assistant</div>
   </div>
+
 </aside>
 
 <main class="main">
 
 <header class="topbar">
   <button class="menu" id="menu">☰</button>
-  <div class="top-title">NZPXY AI</div>
+  <div class="top-title">NZPXY <span>AI</span></div>
   <div class="status">● ONLINE</div>
 </header>
 
 <section class="messages" id="messages">
   <div class="welcome" id="welcome">
-    <h1>Hey! I'm <span>nzpxy AI.</span></h1>
+    <div class="welcome-logo">N</div>
+    <h1>Hey! I'm <span>NZPXY AI.</span></h1>
     <p>What can I help you with today?</p>
   </div>
 </section>
 
 <div class="composer-area">
   <form class="composer" id="chatForm">
-    <input id="prompt" placeholder="Message NZPXY AI..." autocomplete="off">
+    <input
+      id="prompt"
+      placeholder="Message NZPXY AI..."
+      autocomplete="off"
+    >
     <button id="send" type="submit">↑</button>
   </form>
+
   <div class="disclaimer">
-    NZPXY AI is currently in demo mode. It can make mistakes.
+    NZPXY AI can make mistakes. Check important information.
   </div>
 </div>
 
 <div class="settings" id="settings">
-  <h3>Appearance ⚙</h3>
+  <h3>Customize appearance ⚙</h3>
   <p>Choose your accent colour.</p>
 
   <div class="colours">
-    <button class="colour" style="background:#a78bfa" data-color="#a78bfa" aria-label="Purple"></button>
-    <button class="colour" style="background:#10a37f" data-color="#10a37f" aria-label="Green"></button>
-    <button class="colour" style="background:#3b82f6" data-color="#3b82f6" aria-label="Blue"></button>
-    <button class="colour" style="background:#ec4899" data-color="#ec4899" aria-label="Pink"></button>
-    <button class="colour" style="background:#f59e0b" data-color="#f59e0b" aria-label="Orange"></button>
-    <button class="colour" style="background:#ef4444" data-color="#ef4444" aria-label="Red"></button>
+    <button class="colour" style="background:#38bdf8"
+      data-color="#38bdf8" aria-label="Light blue"></button>
+
+    <button class="colour" style="background:#0ea5e9"
+      data-color="#0ea5e9" aria-label="Blue"></button>
+
+    <button class="colour" style="background:#22d3ee"
+      data-color="#22d3ee" aria-label="Cyan"></button>
+
+    <button class="colour" style="background:#a78bfa"
+      data-color="#a78bfa" aria-label="Purple"></button>
+
+    <button class="colour" style="background:#10b981"
+      data-color="#10b981" aria-label="Green"></button>
+
+    <button class="colour" style="background:#f472b6"
+      data-color="#f472b6" aria-label="Pink"></button>
   </div>
 
-  <p>You can change this anytime.</p>
+  <p>Your choice will be saved on this device.</p>
   <button class="close-settings" id="closeSettings">Done</button>
 </div>
 
@@ -421,13 +530,27 @@ const historyBox = document.getElementById("history");
 const sidebar = document.getElementById("sidebar");
 const settings = document.getElementById("settings");
 
-let chats = JSON.parse(localStorage.getItem("nzpxy-chats") || "[]");
+let chats = [];
+
+try {
+  chats = JSON.parse(localStorage.getItem("nzpxy-chats") || "[]");
+  if (!Array.isArray(chats)) chats = [];
+} catch {
+  chats = [];
+}
+
 let currentChat = [];
+let activeChatId = null;
+
+function createId() {
+  return Date.now().toString() + Math.random().toString(36).slice(2);
+}
 
 function showWelcome() {
   messages.innerHTML = `
     <div class="welcome" id="welcome">
-      <h1>Hey! I'm <span>nzpxy AI.</span></h1>
+      <div class="welcome-logo">N</div>
+      <h1>Hey! I'm <span>NZPXY AI.</span></h1>
       <p>What can I help you with today?</p>
     </div>`;
 }
@@ -442,7 +565,7 @@ function addMessage(text, who) {
   if (who === "bot") {
     const label = document.createElement("div");
     label.className = "bot-label";
-    label.textContent = "nzpxy AI";
+    label.textContent = "NZPXY AI";
     bubble.appendChild(label);
   }
 
@@ -455,45 +578,69 @@ function addMessage(text, who) {
 }
 
 function saveChats() {
-  localStorage.setItem("nzpxy-chats", JSON.stringify(chats));
+  try {
+    localStorage.setItem("nzpxy-chats", JSON.stringify(chats));
+  } catch (error) {
+    console.warn("Could not save chats:", error);
+  }
   renderHistory();
 }
 
-function renderHistory() {
-  historyBox.innerHTML = "";
-
-  chats.forEach((chat, index) => {
-    const button = document.createElement("button");
-    button.textContent = chat.title || "New conversation";
-    button.onclick = () => loadChat(index);
-    historyBox.appendChild(button);
-  });
-}
-
-function finishChat() {
+function saveCurrentChat() {
   if (!currentChat.length) return;
 
   const first = currentChat.find(m => m.who === "user");
   if (!first) return;
 
-  const chat = {
-    title: first.text.slice(0, 30),
-    messages: [...currentChat]
-  };
+  let chat = chats.find(c => c.id === activeChatId);
 
-  chats.unshift(chat);
+  if (!chat) {
+    activeChatId = createId();
+    chat = {
+      id: activeChatId,
+      title: first.text.slice(0, 30),
+      messages: []
+    };
+    chats.unshift(chat);
+  }
+
+  chat.messages = [...currentChat];
+  chat.title = first.text.slice(0, 30);
+
   chats = chats.slice(0, 30);
   saveChats();
 }
 
-function loadChat(index) {
-  currentChat = [...chats[index].messages];
+function renderHistory() {
+  historyBox.innerHTML = "";
+
+  chats.forEach(chat => {
+    const button = document.createElement("button");
+    button.textContent = "▢ " + (chat.title || "New conversation");
+
+    button.onclick = () => loadChat(chat.id);
+    historyBox.appendChild(button);
+  });
+}
+
+function loadChat(id) {
+  const chat = chats.find(c => c.id === id);
+  if (!chat) return;
+
+  activeChatId = id;
+  currentChat = [...chat.messages];
+
   messages.innerHTML = "";
   currentChat.forEach(m => addMessage(m.text, m.who));
+
+  if (window.innerWidth <= 650) {
+    sidebar.classList.add("closed");
+  }
 }
 
 function newChat() {
   currentChat = [];
+  activeChatId = null;
   showWelcome();
   promptBox.focus();
 
@@ -505,22 +652,37 @@ function newChat() {
 function replyTo(text) {
   const lower = text.toLowerCase();
 
-  if (lower.includes("who created") || lower.includes("who made you"))
+  if (lower.includes("who created") ||
+      lower.includes("who made you")) {
     return "I WAS CREATED BY NZPXY! 🚀";
+  }
 
-  if (lower.includes("hello") || lower.includes("hi"))
-    return "Hey! 👋 I'm NZPXY AI. What would you like to do today?";
+  if (lower.includes("hello") ||
+      lower === "hi" ||
+      lower.startsWith("hi ")) {
+    return "Hey! 👋 Welcome to NZPXY AI!";
+  }
 
-  if (lower.includes("your name"))
-    return "I'm NZPXY AI, your personal AI assistant!";
+  if (lower.includes("your name")) {
+    return "I'm NZPXY AI, your personal assistant! 🩵";
+  }
 
-  if (lower.includes("time"))
-    return "The time on your device is " + new Date().toLocaleTimeString();
+  if (lower.includes("time")) {
+    return "The time on your device is " +
+      new Date().toLocaleTimeString();
+  }
 
-  if (lower.includes("date") || lower.includes("today"))
-    return "Today's date is " + new Date().toLocaleDateString();
+  if (lower.includes("date") ||
+      lower.includes("today")) {
+    return "Today's date is " +
+      new Date().toLocaleDateString();
+  }
 
-  return "I'm currently running in demo mode! My real AI brain is a separate upgrade. 🧠";
+  if (lower.includes("what can you do")) {
+    return "I'm NZPXY AI! My demo version can respond to a few basic questions. My full AI brain is still being developed. 🧠";
+  }
+
+  return "I'm currently running in demo mode. My real AI brain is a separate upgrade! 🧠";
 }
 
 document.getElementById("chatForm").addEventListener("submit", e => {
@@ -529,18 +691,14 @@ document.getElementById("chatForm").addEventListener("submit", e => {
   const text = promptBox.value.trim();
   if (!text) return;
 
-  if (currentChat.length === 0) {
-    currentChat.push({text, who:"user"});
-  } else {
-    currentChat.push({text, who:"user"});
-  }
-
+  currentChat.push({text, who:"user"});
   promptBox.value = "";
   addMessage(text, "user");
 
   const typing = document.createElement("div");
   typing.className = "typing";
   typing.innerHTML = "<span></span><span></span><span></span>";
+
   messages.appendChild(typing);
   messages.scrollTop = messages.scrollHeight;
 
@@ -549,17 +707,9 @@ document.getElementById("chatForm").addEventListener("submit", e => {
 
     const answer = replyTo(text);
     currentChat.push({text:answer, who:"bot"});
-    addMessage(answer, "bot");
 
-    if (currentChat.length === 2) {
-      finishChat();
-    } else {
-      const latest = chats.findIndex(c => c.title === currentChat[0].text.slice(0,30));
-      if (latest !== -1) {
-        chats[latest].messages = [...currentChat];
-        saveChats();
-      }
-    }
+    addMessage(answer, "bot");
+    saveCurrentChat();
   }, 700);
 });
 
@@ -580,17 +730,25 @@ document.getElementById("closeSettings").onclick = () => {
 document.querySelectorAll(".colour").forEach(button => {
   button.onclick = () => {
     const color = button.dataset.color;
-    document.documentElement.style.setProperty("--accent", color);
+
+    document.documentElement.style.setProperty(
+      "--accent", color
+    );
+
     localStorage.setItem("nzpxy-accent", color);
   };
 });
 
 const savedColor = localStorage.getItem("nzpxy-accent");
+
 if (savedColor) {
-  document.documentElement.style.setProperty("--accent", savedColor);
+  document.documentElement.style.setProperty(
+    "--accent", savedColor
+  );
 }
 
 renderHistory();
 </script>
+
 </body>
 </html>
