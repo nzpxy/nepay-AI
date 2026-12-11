@@ -1,529 +1,4 @@
 
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050608">
-<title>NZPXY AI</title>
-
-<style>
-:root {
-  --bg:#050608;
-  --side:#080a0e;
-  --panel:#111720;
-  --border:#1b2938;
-  --text:#f5faff;
-  --muted:#9aadc2;
-  --accent:#38bdf8;
-}
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,Coolvetica,sans-serif;
-  height:100dvh;
-  overflow:hidden;
-}
-
-button,input { font:inherit; }
-button { cursor:pointer; }
-
-.app {
-  display:flex;
-  height:100dvh;
-}
-
-/* SIDEBAR */
-
-.sidebar {
-  width:265px;
-  background:var(--side);
-  border-right:1px solid var(--border);
-  padding:16px;
-  display:flex;
-  flex-direction:column;
-  flex-shrink:0;
-  transition:.25s;
-  z-index:5;
-}
-
-.brand-area {
-  text-align:center;
-  padding:12px 5px 22px;
-}
-
-.logo {
-  width:75px;
-  height:75px;
-  margin:0 auto 12px;
-  border:2px solid var(--accent);
-  border-radius:24px;
-  display:grid;
-  place-items:center;
-  font-size:48px;
-  font-weight:900;
-  font-style:italic;
-  color:white;
-  text-shadow:0 0 15px var(--accent);
-  box-shadow:0 0 22px color-mix(in srgb,var(--accent) 35%,transparent);
-  transform:rotate(-5deg);
-}
-
-.brand {
-  font-size:25px;
-  font-weight:900;
-  letter-spacing:-1px;
-}
-
-.brand span { color:var(--accent); }
-
-.tagline {
-  color:var(--muted);
-  font-size:12px;
-  margin-top:6px;
-}
-
-.newchat,.settings-btn {
-  width:100%;
-  padding:13px;
-  border-radius:12px;
-  margin-bottom:10px;
-  text-align:left;
-  color:var(--text);
-  border:1px solid var(--border);
-  background:transparent;
-  transition:.2s;
-}
-
-.newchat {
-  background:var(--accent);
-  color:#031019;
-  border:0;
-  font-weight:bold;
-  box-shadow:0 0 16px color-mix(in srgb,var(--accent) 25%,transparent);
-}
-
-.newchat:hover {
-  filter:brightness(1.15);
-}
-
-.settings-btn:hover,.history button:hover {
-  background:var(--panel);
-}
-
-.history-title {
-  color:var(--muted);
-  font-size:11px;
-  font-weight:bold;
-  padding:18px 8px 9px;
-  letter-spacing:1px;
-}
-
-.history {
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-  overflow-y:auto;
-}
-
-.history button {
-  background:transparent;
-  color:#cbd5e1;
-  border:0;
-  padding:11px;
-  border-radius:9px;
-  text-align:left;
-  overflow:hidden;
-  white-space:nowrap;
-  text-overflow:ellipsis;
-}
-
-.side-bottom {
-  margin-top:auto;
-  border-top:1px solid var(--border);
-  padding-top:14px;
-  color:var(--muted);
-  font-size:12px;
-}
-
-.sidebar.closed {
-  width:0;
-  padding:0;
-  overflow:hidden;
-}
-
-/* MAIN */
-
-.main {
-  flex:1;
-  min-width:0;
-  display:flex;
-  flex-direction:column;
-  position:relative;
-  background:
-    radial-gradient(ellipse at 50% 35%,#06213a 0%,transparent 65%),
-    var(--bg);
-}
-
-.topbar {
-  height:62px;
-  display:flex;
-  align-items:center;
-  padding:0 22px;
-  gap:15px;
-  border-bottom:1px solid var(--border);
-  flex-shrink:0;
-}
-
-.menu {
-  background:transparent;
-  color:white;
-  border:0;
-  font-size:23px;
-}
-
-.top-title {
-  font-weight:800;
-  font-size:17px;
-}
-
-.top-title span { color:var(--accent); }
-
-.status {
-  margin-left:auto;
-  color:#4ade80;
-  font-size:12px;
-}
-
-/* MESSAGES */
-
-.messages {
-  flex:1;
-  overflow-y:auto;
-  padding:30px 18px 155px;
-  display:flex;
-  flex-direction:column;
-}
-
-.welcome {
-  margin:auto;
-  text-align:center;
-  max-width:650px;
-  padding:20px;
-}
-
-.welcome-logo {
-  font-size:90px;
-  font-weight:900;
-  font-style:italic;
-  color:white;
-  text-shadow:0 0 15px var(--accent),0 0 35px var(--accent);
-  margin-bottom:15px;
-}
-
-.welcome h1 {
-  font-size:38px;
-  letter-spacing:-1.5px;
-}
-
-.welcome h1 span {
-  color:var(--accent);
-}
-
-.welcome p {
-  color:var(--muted);
-  font-size:18px;
-}
-
-.message {
-  width:min(100%,760px);
-  padding:15px 18px;
-  margin:9px auto;
-  line-height:1.7;
-  white-space:pre-wrap;
-  animation:appear .2s ease;
-}
-
-.user {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:20px;
-  max-width:min(80%,760px);
-  align-self:flex-end;
-}
-
-.bot {
-  align-self:center;
-}
-
-.bot-label {
-  color:var(--accent);
-  font-size:13px;
-  font-weight:bold;
-  margin-bottom:7px;
-}
-
-@keyframes appear {
-  from { opacity:0; transform:translateY(7px); }
-  to { opacity:1; transform:translateY(0); }
-}
-
-/* TYPING */
-
-.typing {
-  display:flex;
-  gap:6px;
-  padding:15px;
-  align-self:center;
-}
-
-.typing span {
-  width:7px;
-  height:7px;
-  background:var(--accent);
-  border-radius:50%;
-  animation:bounce .8s infinite alternate;
-}
-
-.typing span:nth-child(2) { animation-delay:.2s; }
-.typing span:nth-child(3) { animation-delay:.4s; }
-
-@keyframes bounce {
-  to { opacity:.3; transform:translateY(-5px); }
-}
-
-/* COMPOSER */
-
-.composer-area {
-  position:absolute;
-  bottom:0;
-  left:0;
-  right:0;
-  padding:18px 20px 22px;
-  background:linear-gradient(transparent,var(--bg) 25%);
-}
-
-.composer {
-  max-width:760px;
-  margin:auto;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:25px;
-  padding:9px 12px;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  transition:.2s;
-}
-
-.composer:focus-within {
-  border-color:var(--accent);
-  box-shadow:0 0 15px color-mix(in srgb,var(--accent) 20%,transparent);
-}
-
-#prompt {
-  flex:1;
-  background:transparent;
-  border:0;
-  outline:0;
-  color:white;
-  padding:10px;
-  min-width:0;
-  font-size:16px;
-}
-
-#send {
-  width:42px;
-  height:42px;
-  border:0;
-  border-radius:50%;
-  background:var(--accent);
-  color:#031019;
-  font-size:23px;
-  font-weight:bold;
-  box-shadow:0 0 18px color-mix(in srgb,var(--accent) 40%,transparent);
-}
-
-#send:hover { filter:brightness(1.2); }
-
-.disclaimer {
-  max-width:760px;
-  margin:10px auto 0;
-  color:var(--muted);
-  font-size:11px;
-  text-align:center;
-}
-
-/* SETTINGS */
-
-.settings {
-  position:absolute;
-  z-index:10;
-  right:18px;
-  top:72px;
-  width:min(310px,calc(100% - 36px));
-  background:#101720;
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:18px;
-  box-shadow:0 15px 45px #000b;
-  display:none;
-}
-
-.settings.open { display:block; }
-
-.settings h3 { margin-top:0; }
-
-.settings p {
-  color:var(--muted);
-  font-size:13px;
-}
-
-.colours {
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin:15px 0;
-}
-
-.colour {
-  width:36px;
-  height:36px;
-  border-radius:50%;
-  border:2px solid #ffffff88;
-}
-
-.colour:focus {
-  outline:2px solid white;
-  outline-offset:3px;
-}
-
-.close-settings {
-  background:var(--accent);
-  border:0;
-  padding:10px 16px;
-  border-radius:10px;
-  color:#031019;
-  font-weight:bold;
-}
-
-/* MOBILE */
-
-@media(max-width:650px) {
-  .sidebar {
-    position:absolute;
-    height:100%;
-    box-shadow:8px 0 30px #0008;
-  }
-
-  .sidebar.closed { width:0; }
-
-  .topbar { padding:0 14px; }
-  .messages { padding:20px 12px 140px; }
-  .welcome h1 { font-size:29px; }
-  .welcome p { font-size:15px; }
-  .welcome-logo { font-size:70px; }
-  .composer-area { padding:12px 12px 18px; }
-}
-</style>
-</head>
-
-<body>
-
-<div class="app">
-
-<aside class="sidebar" id="sidebar">
-
-  <div class="brand-area">
-    <div class="logo">N</div>
-    <div class="brand">NZPXY <span>AI</span></div>
-    <div class="tagline">Smarter. Faster. Yours.</div>
-  </div>
-
-  <button class="newchat" id="newChat">＋ New chat</button>
-
-  <button class="settings-btn" id="openSettings">
-    ◉ Customize appearance
-  </button>
-
-  <div class="history-title">RECENT CHATS</div>
-  <div class="history" id="history"></div>
-
-  <div class="side-bottom">
-    <strong style="color:white">✦ NZPXY <span style="color:var(--accent)">AI</span></strong>
-    <div style="margin-top:5px">Your personal assistant</div>
-  </div>
-
-</aside>
-
-<main class="main">
-
-<header class="topbar">
-  <button class="menu" id="menu">☰</button>
-  <div class="top-title">NZPXY <span>AI</span></div>
-  <div class="status">● ONLINE</div>
-</header>
-
-<section class="messages" id="messages">
-  <div class="welcome" id="welcome">
-    <div class="welcome-logo">N</div>
-    <h1>Hey! I'm <span>NZPXY AI.</span></h1>
-    <p>What can I help you with today?</p>
-  </div>
-</section>
-
-<div class="composer-area">
-  <form class="composer" id="chatForm">
-    <input
-      id="prompt"
-      placeholder="Message NZPXY AI..."
-      autocomplete="off"
-    >
-    <button id="send" type="submit">↑</button>
-  </form>
-
-  <div class="disclaimer">
-    NZPXY AI can make mistakes. Check important information.
-  </div>
-</div>
-
-<div class="settings" id="settings">
-  <h3>Customize appearance ⚙</h3>
-  <p>Choose your accent colour.</p>
-
-  <div class="colours">
-    <button class="colour" style="background:#38bdf8"
-      data-color="#38bdf8" aria-label="Light blue"></button>
-
-    <button class="colour" style="background:#0ea5e9"
-      data-color="#0ea5e9" aria-label="Blue"></button>
-
-    <button class="colour" style="background:#22d3ee"
-      data-color="#22d3ee" aria-label="Cyan"></button>
-
-    <button class="colour" style="background:#a78bfa"
-      data-color="#a78bfa" aria-label="Purple"></button>
-
-    <button class="colour" style="background:#10b981"
-      data-color="#10b981" aria-label="Green"></button>
-
-    <button class="colour" style="background:#f472b6"
-      data-color="#f472b6" aria-label="Pink"></button>
-  </div>
-
-  <p>Your choice will be saved on this device.</p>
-  <button class="close-settings" id="closeSettings">Done</button>
-</div>
-
-</main>
-</div>
-
-<script>
 const messages = document.getElementById("messages");
 const promptBox = document.getElementById("prompt");
 const historyBox = document.getElementById("history");
@@ -617,7 +92,6 @@ function renderHistory() {
   chats.forEach(chat => {
     const button = document.createElement("button");
     button.textContent = "▢ " + (chat.title || "New conversation");
-
     button.onclick = () => loadChat(chat.id);
     historyBox.appendChild(button);
   });
@@ -649,17 +123,134 @@ function newChat() {
   }
 }
 
-function replyTo(text) {
+/* WEATHER */
+
+function weatherDescription(code) {
+  const descriptions = {
+    0: "Clear sky ☀️",
+    1: "Mainly clear 🌤️",
+    2: "Partly cloudy ⛅",
+    3: "Overcast ☁️",
+    45: "Foggy 🌫️",
+    48: "Foggy 🌫️",
+    51: "Light drizzle 🌦️",
+    53: "Drizzle 🌦️",
+    55: "Heavy drizzle 🌧️",
+    61: "Light rain 🌧️",
+    63: "Rain 🌧️",
+    65: "Heavy rain 🌧️",
+    71: "Light snow ❄️",
+    73: "Snow ❄️",
+    75: "Heavy snow ❄️",
+    80: "Rain showers 🌦️",
+    81: "Rain showers 🌧️",
+    82: "Heavy rain showers ⛈️",
+    95: "Thunderstorm ⛈️",
+    96: "Thunderstorm with hail ⛈️",
+    99: "Severe thunderstorm ⛈️"
+  };
+
+  return descriptions[code] || "Unknown conditions";
+}
+
+async function getWeather(city) {
+  try {
+    const geoURL =
+      "https://geocoding-api.open-meteo.com/v1/search?name=" +
+      encodeURIComponent(city) +
+      "&count=1&language=en&format=json";
+
+    const geoResponse = await fetch(geoURL);
+
+    if (!geoResponse.ok) {
+      throw new Error("Location search failed.");
+    }
+
+    const geoData = await geoResponse.json();
+
+    if (!geoData.results || geoData.results.length === 0) {
+      return "I couldn't find that city. Check its spelling and try again.";
+    }
+
+    const place = geoData.results[0];
+
+    const weatherURL =
+      "https://api.open-meteo.com/v1/forecast" +
+      "?latitude=" + place.latitude +
+      "&longitude=" + place.longitude +
+      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m" +
+      "&timezone=auto";
+
+    const weatherResponse = await fetch(weatherURL);
+
+    if (!weatherResponse.ok) {
+      throw new Error("Weather service unavailable.");
+    }
+
+    const weatherData = await weatherResponse.json();
+    const current = weatherData.current;
+    const units = weatherData.current_units;
+
+    return `🌦️ WEATHER IN ${place.name.toUpperCase()}
+
+${weatherDescription(current.weather_code)}
+
+🌡️ Temperature: ${current.temperature_2m}${units.temperature_2m}
+🥵 Feels like: ${current.apparent_temperature}${units.apparent_temperature}
+💧 Humidity: ${current.relative_humidity_2m}${units.relative_humidity_2m}
+💨 Wind speed: ${current.wind_speed_10m} ${units.wind_speed_10m}
+
+📍 ${place.name}, ${place.country}
+
+Updated: ${current.time}
+
+Source: Open-Meteo`;
+
+  } catch (error) {
+    console.error(error);
+    return "I couldn't get the live weather right now. Please check your internet connection and try again.";
+  }
+}
+
+/* CHAT BRAIN */
+
+async function replyTo(text) {
   const lower = text.toLowerCase();
 
-  if (lower.includes("who created") ||
-      lower.includes("who made you")) {
+  if (
+    lower.includes("weather") ||
+    lower.includes("temperature") ||
+    lower.includes("forecast")
+  ) {
+    const match = text.match(
+      /(?:weather|temperature|forecast)\s+(?:in|at|for)\s+(.+)/i
+    );
+
+    if (!match) {
+      return "Which city would you like the weather for? 🌦️";
+    }
+
+    const city = match[1].replace(/[?.!,]+$/, "").trim();
+
+    if (!city) {
+      return "Tell me the city name. For example: Weather in Nashik.";
+    }
+
+    return await getWeather(city);
+  }
+
+  if (
+    lower.includes("who created") ||
+    lower.includes("who made you")
+  ) {
     return "I WAS CREATED BY NZPXY! 🚀";
   }
 
-  if (lower.includes("hello") ||
-      lower === "hi" ||
-      lower.startsWith("hi ")) {
+  if (
+    lower.includes("hello") ||
+    lower === "hi" ||
+    lower.startsWith("hi ")
+  ) {
     return "Hey! 👋 Welcome to NZPXY AI!";
   }
 
@@ -672,20 +263,24 @@ function replyTo(text) {
       new Date().toLocaleTimeString();
   }
 
-  if (lower.includes("date") ||
-      lower.includes("today")) {
+  if (
+    lower.includes("date") ||
+    lower.includes("today")
+  ) {
     return "Today's date is " +
       new Date().toLocaleDateString();
   }
 
   if (lower.includes("what can you do")) {
-    return "I'm NZPXY AI! My demo version can respond to a few basic questions. My full AI brain is still being developed. 🧠";
+    return "I'm NZPXY AI! I can answer a few basic questions and fetch live weather for cities. My Llama brain is not connected yet. 🧠";
   }
 
-  return "I'm currently running in demo mode. My real AI brain is a separate upgrade! 🧠";
+  return "I'm NZPXY AI! My Llama brain isn't connected yet, so I can't answer that properly. But live weather is working! 🩵";
 }
 
-document.getElementById("chatForm").addEventListener("submit", e => {
+/* SEND MESSAGE */
+
+document.getElementById("chatForm").addEventListener("submit", async e => {
   e.preventDefault();
 
   const text = promptBox.value.trim();
@@ -702,16 +297,28 @@ document.getElementById("chatForm").addEventListener("submit", e => {
   messages.appendChild(typing);
   messages.scrollTop = messages.scrollHeight;
 
-  setTimeout(() => {
+  try {
+    const answer = await replyTo(text);
+
     typing.remove();
 
-    const answer = replyTo(text);
     currentChat.push({text:answer, who:"bot"});
-
     addMessage(answer, "bot");
     saveCurrentChat();
-  }, 700);
+
+  } catch (error) {
+    typing.remove();
+
+    const answer = "Something went wrong. Please try again.";
+    currentChat.push({text:answer, who:"bot"});
+    addMessage(answer, "bot");
+    saveCurrentChat();
+
+    console.error(error);
+  }
 });
+
+/* BUTTONS */
 
 document.getElementById("newChat").onclick = newChat;
 
@@ -727,6 +334,8 @@ document.getElementById("closeSettings").onclick = () => {
   settings.classList.remove("open");
 };
 
+/* ACCENT COLOURS */
+
 document.querySelectorAll(".colour").forEach(button => {
   button.onclick = () => {
     const color = button.dataset.color;
@@ -739,16 +348,16 @@ document.querySelectorAll(".colour").forEach(button => {
   };
 });
 
-const savedColor = localStorage.getItem("nzpxy-accent");
+try {
+  const savedColor = localStorage.getItem("nzpxy-accent");
 
-if (savedColor) {
-  document.documentElement.style.setProperty(
-    "--accent", savedColor
-  );
+  if (savedColor) {
+    document.documentElement.style.setProperty(
+      "--accent", savedColor
+    );
+  }
+} catch (error) {
+  console.warn("Could not load saved colour.");
 }
 
 renderHistory();
-</script>
-
-</body>
-</html>
