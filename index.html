@@ -4,15 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050608">
+<meta name="theme-color" content="#070b14">
 <title>NZPXY AI</title>
 
 <style>
 :root {
-  --bg:#050608;
-  --side:#080a0e;
-  --panel:#111720;
-  --border:#1b2938;
+  --bg:#070b14;
+  --side:#080d17;
+  --panel:rgba(15,24,39,.88);
+  --border:#1b2b40;
   --accent:#64b5ff;
   --text:#f3f6fb;
   --muted:#8995a5;
@@ -24,7 +24,10 @@
 
 body {
   margin:0;
-  background:var(--bg);
+  background:
+    radial-gradient(ellipse at 50% 0%, #142944 0%, transparent 55%),
+    radial-gradient(ellipse at 90% 80%, #102039 0%, transparent 45%),
+    linear-gradient(135deg,#070b14,#050608 75%);
   color:var(--text);
   font-family:"Coolvetica","Arial",sans-serif;
   height:100vh;
@@ -48,7 +51,9 @@ button {
 
 .sidebar {
   width:260px;
-  background:var(--side);
+  flex-shrink:0;
+  background:rgba(5,9,16,.88);
+  backdrop-filter:blur(20px);
   border-right:1px solid var(--border);
   display:flex;
   flex-direction:column;
@@ -76,6 +81,11 @@ button {
   padding:13px;
   text-align:left;
   margin-bottom:25px;
+}
+
+.new-chat:hover,
+.settings-button:hover {
+  border-color:var(--accent);
 }
 
 .section-label {
@@ -130,14 +140,19 @@ button {
   display:flex;
   flex-direction:column;
   position:relative;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(31,75,120,.15),transparent 65%);
 }
 
 .topbar {
   height:65px;
+  flex-shrink:0;
   display:flex;
   align-items:center;
   padding:0 20px;
   border-bottom:1px solid var(--border);
+  background:rgba(5,9,16,.45);
+  backdrop-filter:blur(15px);
   gap:15px;
 }
 
@@ -176,17 +191,18 @@ button {
 }
 
 .welcome-logo {
-  width:65px;
-  height:65px;
-  border-radius:20px;
-  background:var(--panel);
-  border:1px solid var(--border);
+  width:70px;
+  height:70px;
+  border-radius:22px;
+  background:linear-gradient(145deg,#142b45,#0a1525);
+  border:1px solid #284766;
   display:grid;
   place-items:center;
   margin:0 auto 20px;
-  font-size:35px;
+  font-size:37px;
   font-weight:bold;
   color:var(--accent);
+  box-shadow:0 0 45px rgba(70,160,255,.15);
 }
 
 .welcome h1 {
@@ -202,15 +218,27 @@ button {
   color:var(--muted);
 }
 
-/* MESSAGE BUBBLES */
+/* MESSAGES */
 
 .message {
-  max-width: min(750px,85%);
+  max-width:min(750px,85%);
   padding:15px 17px;
   border-radius:15px;
   line-height:1.6;
   white-space:pre-wrap;
   overflow-wrap:anywhere;
+  animation:appear .2s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity:0;
+    transform:translateY(7px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
 }
 
 .message.user {
@@ -222,9 +250,10 @@ button {
 
 .message.bot {
   align-self:flex-start;
-  background:var(--panel);
+  background:rgba(15,25,41,.88);
   border:1px solid var(--border);
   border-bottom-left-radius:4px;
+  backdrop-filter:blur(10px);
 }
 
 .bot-label {
@@ -275,16 +304,23 @@ button {
 .input-area {
   padding:15px 20px 22px;
   border-top:1px solid var(--border);
+  background:rgba(5,9,16,.55);
+  backdrop-filter:blur(15px);
 }
 
 .chat-form {
   max-width:850px;
   margin:auto;
   display:flex;
-  background:var(--panel);
+  background:rgba(17,27,43,.9);
   border:1px solid var(--border);
   border-radius:15px;
   padding:7px;
+  box-shadow:0 5px 30px rgba(0,0,0,.2);
+}
+
+.chat-form:focus-within {
+  border-color:var(--accent);
 }
 
 .chat-form input {
@@ -326,7 +362,8 @@ button {
   top:0;
   width:280px;
   height:100%;
-  background:var(--side);
+  background:rgba(5,10,18,.97);
+  backdrop-filter:blur(20px);
   border-left:1px solid var(--border);
   padding:22px;
   z-index:10;
@@ -366,12 +403,18 @@ button {
   border:2px solid #ffffff55;
 }
 
+.colour:hover {
+  transform:scale(1.12);
+}
+
 .model-info {
   margin-top:30px;
   color:var(--muted);
   font-size:12px;
   line-height:1.6;
 }
+
+/* MOBILE */
 
 @media(max-width:650px) {
   .sidebar {
@@ -479,19 +522,14 @@ button {
   <div class="colours">
     <button class="colour" data-color="#64b5ff"
       style="background:#64b5ff"></button>
-
     <button class="colour" data-color="#a78bfa"
       style="background:#a78bfa"></button>
-
     <button class="colour" data-color="#4ade80"
       style="background:#4ade80"></button>
-
     <button class="colour" data-color="#fb7185"
       style="background:#fb7185"></button>
-
     <button class="colour" data-color="#fbbf24"
       style="background:#fbbf24"></button>
-
     <button class="colour" data-color="#ffffff"
       style="background:#ffffff"></button>
   </div>
@@ -500,7 +538,7 @@ button {
     <strong>AI MODEL</strong>
     <p>Llama 3.2 1B Instruct</p>
     <p>Runs locally using WebLLM and WebGPU.</p>
-    <p>No API key required.</p>
+    <p>No AI API key required.</p>
   </div>
 
 </aside>
@@ -527,7 +565,6 @@ try {
 
 let currentChat = [];
 let activeChatId = null;
-
 let engine = null;
 let enginePromise = null;
 let busy = false;
@@ -741,7 +778,6 @@ Source: Open-Meteo`;
 
   } catch (error) {
     console.error(error);
-
     return "I couldn't get live weather right now. Please try again.";
   }
 }
@@ -752,9 +788,7 @@ async function loadLlama(typing) {
   if (engine) return engine;
 
   if (!navigator.gpu) {
-    throw new Error(
-      "WebGPU is not available in this browser."
-    );
+    throw new Error("WebGPU is not available.");
   }
 
   if (!enginePromise) {
@@ -773,7 +807,7 @@ async function loadLlama(typing) {
 
         if (!available) {
           throw new Error(
-            "The selected model is not in this WebLLM version."
+            "Model not found in this WebLLM version."
           );
         }
 
@@ -783,7 +817,7 @@ async function loadLlama(typing) {
           await webllm.CreateMLCEngine(
             MODEL_ID,
             {
-              initProgressCallback: (progress) => {
+              initProgressCallback: progress => {
                 const percent = Math.round(
                   (progress.progress || 0) * 100
                 );
@@ -832,14 +866,13 @@ async function askLlama(text, typing) {
           role: "system",
           content:
             "You are NZPXY AI, a helpful and friendly AI assistant. " +
-            "Your creator is NZPXY. Answer clearly, honestly, " +
-            "and helpfully. Do not pretend to know live facts " +
-            "unless you have a reliable source."
+            "Your creator is NZPXY. Answer clearly and honestly. " +
+            "Do not pretend to know live facts without a reliable source."
         },
         ...conversation
       ],
-      temperature: 0.7,
-      max_tokens: 500
+      temperature:0.7,
+      max_tokens:500
     });
 
   return response.choices[0].message.content ||
@@ -933,9 +966,9 @@ document.getElementById("chatForm")
 
       const answer =
         "I couldn't start my Llama brain. " +
-        "Please check your internet connection, " +
-        "WebGPU support and available device memory. " +
-        "Details: " + error.message;
+        "Check your internet connection, WebGPU support " +
+        "and available device memory. Details: " +
+        error.message;
 
       currentChat.push({
         text:answer,
