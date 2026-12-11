@@ -5,443 +5,344 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070b14">
+
 <title>NZPXY AI</title>
+<meta name="description" content="NZPXY AI - Powered by NZPXY">
+
+<meta property="og:title" content="NZPXY AI">
+<meta property="og:description" content="AI powered by NZPXY">
+<meta property="og:url" content="https://nzpxy.github.io/nepay-AI/?source=nzpxy">
+<meta property="og:type" content="website">
 
 <style>
 :root {
-  --bg:#070b14;
-  --side:#080d17;
-  --panel:rgba(15,24,39,.88);
-  --border:#1b2b40;
-  --accent:#64b5ff;
-  --text:#f3f6fb;
-  --muted:#8995a5;
+  --accent: #5795ff;
+  --bg: #050811;
+  --panel: #0b1220;
+  --border: #1b2a40;
+  --text: #f1f5ff;
+  --muted: #8493aa;
 }
 
 * {
-  box-sizing:border-box;
+  box-sizing: border-box;
 }
 
 body {
-  margin:0;
+  margin: 0;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: var(--text);
   background:
     radial-gradient(ellipse at 50% 0%, #142944 0%, transparent 55%),
     radial-gradient(ellipse at 90% 80%, #102039 0%, transparent 45%),
-    linear-gradient(135deg,#070b14,#050608 75%);
-  color:var(--text);
-  font-family:"Coolvetica","Arial",sans-serif;
-  height:100vh;
-  overflow:hidden;
+    linear-gradient(135deg, #070b14, #050608 75%);
 }
 
-button,input {
-  font:inherit;
+button, input {
+  font: inherit;
 }
 
 button {
-  cursor:pointer;
+  cursor: pointer;
 }
 
-.app {
-  display:flex;
-  height:100vh;
+#app {
+  display: flex;
+  height: 100dvh;
 }
 
-/* SIDEBAR */
+#sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: rgba(5, 9, 17, .88);
+  border-right: 1px solid var(--border);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  transition: .25s;
+  z-index: 5;
+}
 
-.sidebar {
-  width:260px;
-  flex-shrink:0;
-  background:rgba(5,9,16,.88);
-  backdrop-filter:blur(20px);
-  border-right:1px solid var(--border);
-  display:flex;
-  flex-direction:column;
-  padding:18px;
-  transition:transform .25s;
-  z-index:5;
+#sidebar.closed {
+  display: none;
 }
 
 .logo {
-  font-size:25px;
-  font-weight:bold;
-  letter-spacing:2px;
-  margin-bottom:25px;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
 }
 
-.logo span {
-  color:var(--accent);
+#newChat {
+  background: var(--accent);
+  color: white;
+  border: 0;
+  padding: 13px;
+  border-radius: 12px;
+  font-weight: bold;
+  text-align: left;
 }
 
-.new-chat {
-  background:var(--panel);
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:13px;
-  text-align:left;
-  margin-bottom:25px;
+.section {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 27px 0 12px;
 }
 
-.new-chat:hover,
-.settings-button:hover {
-  border-color:var(--accent);
+#history {
+  overflow-y: auto;
+  flex: 1;
 }
 
-.section-label {
-  color:var(--muted);
-  font-size:12px;
-  margin-bottom:10px;
-  letter-spacing:1px;
+.history-item {
+  padding: 11px;
+  margin-bottom: 5px;
+  border-radius: 9px;
+  cursor: pointer;
+  color: #c5d1e4;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
 }
 
-.history {
-  overflow-y:auto;
-  display:flex;
-  flex-direction:column;
-  gap:7px;
+.history-item:hover {
+  background: #142137;
 }
 
-.history button {
-  background:transparent;
-  color:var(--muted);
-  border:0;
-  padding:10px;
-  text-align:left;
-  border-radius:8px;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
+#settingsButton {
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: #101a2a;
+  color: white;
+  border-radius: 10px;
 }
 
-.history button:hover {
-  background:var(--panel);
-  color:var(--text);
+#main {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
 }
 
-.sidebar-bottom {
-  margin-top:auto;
+header {
+  height: 65px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 15px;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  background: rgba(5,9,17,.35);
 }
 
-.settings-button {
-  width:100%;
-  background:var(--panel);
-  color:var(--text);
-  border:1px solid var(--border);
-  padding:12px;
-  border-radius:10px;
+#menuButton {
+  background: transparent;
+  border: 0;
+  color: white;
+  font-size: 23px;
 }
 
-/* MAIN */
-
-.main {
-  flex:1;
-  min-width:0;
-  display:flex;
-  flex-direction:column;
-  position:relative;
-  background:
-    radial-gradient(ellipse at 50% 0%,rgba(31,75,120,.15),transparent 65%);
+#headerTitle {
+  font-weight: bold;
+  font-size: 16px;
 }
 
-.topbar {
-  height:65px;
-  flex-shrink:0;
-  display:flex;
-  align-items:center;
-  padding:0 20px;
-  border-bottom:1px solid var(--border);
-  background:rgba(5,9,16,.45);
-  backdrop-filter:blur(15px);
-  gap:15px;
+#status {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted);
 }
 
-.menu {
-  background:none;
-  border:0;
-  color:var(--text);
-  font-size:23px;
-}
-
-.top-title {
-  font-size:17px;
-  font-weight:bold;
-}
-
-.status {
-  margin-left:auto;
-  color:var(--muted);
-  font-size:12px;
-}
-
-.messages {
-  flex:1;
-  overflow-y:auto;
-  padding:30px 20px;
-  display:flex;
-  flex-direction:column;
-  gap:18px;
-  scroll-behavior:smooth;
+#messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 25px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
 .welcome {
-  margin:auto;
-  text-align:center;
-  padding:20px;
-}
-
-.welcome-logo {
-  width:70px;
-  height:70px;
-  border-radius:22px;
-  background:linear-gradient(145deg,#142b45,#0a1525);
-  border:1px solid #284766;
-  display:grid;
-  place-items:center;
-  margin:0 auto 20px;
-  font-size:37px;
-  font-weight:bold;
-  color:var(--accent);
-  box-shadow:0 0 45px rgba(70,160,255,.15);
+  margin: auto;
+  text-align: center;
+  max-width: 500px;
 }
 
 .welcome h1 {
-  font-size:30px;
-  margin:0;
-}
-
-.welcome h1 span {
-  color:var(--accent);
+  font-size: clamp(28px, 6vw, 42px);
+  margin-bottom: 10px;
 }
 
 .welcome p {
-  color:var(--muted);
+  color: var(--muted);
 }
-
-/* MESSAGES */
 
 .message {
-  max-width:min(750px,85%);
-  padding:15px 17px;
-  border-radius:15px;
-  line-height:1.6;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  animation:appear .2s ease;
+  max-width: 850px;
+  width: fit-content;
+  padding: 14px 17px;
+  border-radius: 16px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
-@keyframes appear {
-  from {
-    opacity:0;
-    transform:translateY(7px);
-  }
-  to {
-    opacity:1;
-    transform:translateY(0);
-  }
+.user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: white;
+  border-bottom-right-radius: 4px;
 }
 
-.message.user {
-  align-self:flex-end;
-  background:var(--accent);
-  color:#07111c;
-  border-bottom-right-radius:4px;
+.bot {
+  align-self: flex-start;
+  background: rgba(16, 27, 44, .92);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
 }
-
-.message.bot {
-  align-self:flex-start;
-  background:rgba(15,25,41,.88);
-  border:1px solid var(--border);
-  border-bottom-left-radius:4px;
-  backdrop-filter:blur(10px);
-}
-
-.bot-label {
-  color:var(--accent);
-  font-size:12px;
-  font-weight:bold;
-  margin-bottom:7px;
-  letter-spacing:1px;
-}
-
-/* TYPING */
 
 .typing {
-  display:flex;
-  gap:5px;
-  padding:15px;
-  align-self:flex-start;
-  color:var(--muted);
-  font-size:12px;
-  align-items:center;
+  color: var(--muted);
+  letter-spacing: 3px;
+  animation: pulse 1s infinite;
 }
 
-.typing span {
-  height:6px;
-  width:6px;
-  border-radius:50%;
-  background:var(--accent);
-  animation:bounce .8s infinite alternate;
+@keyframes pulse {
+  50% { opacity: .3; }
 }
 
-.typing span:nth-child(2) {
-  animation-delay:.2s;
+#bottom {
+  padding: 15px 20px 8px;
+  background: linear-gradient(transparent, #050811 25%);
 }
 
-.typing span:nth-child(3) {
-  animation-delay:.4s;
+#inputArea {
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  gap: 10px;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgba(13, 23, 39, .95);
 }
 
-@keyframes bounce {
-  to {
-    opacity:.3;
-    transform:translateY(-5px);
-  }
+#prompt {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: white;
+  padding: 10px;
+  font-size: 15px;
 }
 
-/* INPUT */
-
-.input-area {
-  padding:15px 20px 22px;
-  border-top:1px solid var(--border);
-  background:rgba(5,9,16,.55);
-  backdrop-filter:blur(15px);
+#send {
+  border: 0;
+  border-radius: 11px;
+  background: var(--accent);
+  color: white;
+  width: 45px;
+  font-size: 20px;
 }
 
-.chat-form {
-  max-width:850px;
-  margin:auto;
-  display:flex;
-  background:rgba(17,27,43,.9);
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:7px;
-  box-shadow:0 5px 30px rgba(0,0,0,.2);
+#footer {
+  text-align: center;
+  padding: 10px 0 5px;
+  font-size: 11px;
+  color: var(--muted);
 }
 
-.chat-form:focus-within {
-  border-color:var(--accent);
+#settings {
+  display: none;
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  background: rgba(0,0,0,.65);
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
 }
 
-.chat-form input {
-  flex:1;
-  min-width:0;
-  background:transparent;
-  border:0;
-  outline:0;
-  color:var(--text);
-  padding:12px;
-  font-size:15px;
+#settings.open {
+  display: flex;
 }
 
-.chat-form input::placeholder {
-  color:var(--muted);
+.settings-card {
+  background: #0c1524;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 23px;
+  width: 100%;
+  max-width: 400px;
 }
 
-.send {
-  background:var(--accent);
-  border:0;
-  border-radius:10px;
-  padding:0 19px;
-  color:#07111c;
-  font-weight:bold;
+.settings-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.footer-note {
-  color:var(--muted);
-  text-align:center;
-  font-size:11px;
-  margin-top:10px;
+#closeSettings {
+  background: transparent;
+  border: 0;
+  color: white;
+  font-size: 22px;
 }
 
-/* SETTINGS */
-
-.settings {
-  position:fixed;
-  right:0;
-  top:0;
-  width:280px;
-  height:100%;
-  background:rgba(5,10,18,.97);
-  backdrop-filter:blur(20px);
-  border-left:1px solid var(--border);
-  padding:22px;
-  z-index:10;
-  transform:translateX(100%);
-  transition:transform .25s;
+.colors {
+  display: flex;
+  gap: 12px;
+  margin: 15px 0 25px;
 }
 
-.settings.open {
-  transform:translateX(0);
-}
-
-.settings-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:30px;
-}
-
-.settings-header button {
-  background:none;
-  color:var(--text);
-  border:0;
-  font-size:22px;
-}
-
-.colours {
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:15px;
-}
-
-.colour {
-  height:35px;
-  width:35px;
-  border-radius:50%;
-  border:2px solid #ffffff55;
-}
-
-.colour:hover {
-  transform:scale(1.12);
+.color {
+  width: 32px;
+  height: 32px;
+  border: 2px solid white;
+  border-radius: 50%;
 }
 
 .model-info {
-  margin-top:30px;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
+  background: #111f33;
+  padding: 14px;
+  border-radius: 12px;
+  line-height: 1.7;
+  font-size: 13px;
+  color: #bdcce0;
 }
 
-/* MOBILE */
+#progress {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  margin-top: 8px;
+}
 
-@media(max-width:650px) {
-  .sidebar {
-    position:fixed;
-    left:0;
-    top:0;
-    bottom:0;
+@media(max-width:600px) {
+  #sidebar {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 270px;
   }
 
-  .sidebar.closed {
-    transform:translateX(-100%);
+  #sidebar.closed {
+    display: none;
   }
 
-  .message {
-    max-width:92%;
+  #messages {
+    padding: 18px 13px;
   }
 
-  .messages {
-    padding:20px 12px;
-  }
-
-  .input-area {
-    padding:12px;
-  }
-
-  .status {
-    font-size:10px;
+  #bottom {
+    padding: 10px;
   }
 }
 </style>
@@ -449,59 +350,90 @@ button {
 
 <body>
 
-<div class="app">
+<div id="app">
 
-  <aside class="sidebar" id="sidebar">
+  <aside id="sidebar">
 
-    <div class="logo">NZPXY<span>.</span></div>
+    <div class="logo">NZPXY.</div>
 
-    <button class="new-chat" id="newChat">
-      + New chat
-    </button>
+    <button id="newChat">＋ New chat</button>
 
-    <div class="section-label">YOUR CHATS</div>
-    <div class="history" id="history"></div>
+    <div class="section">YOUR CHATS</div>
 
-    <div class="sidebar-bottom">
-      <button class="settings-button" id="openSettings">
-        ⚙ Settings
-      </button>
-    </div>
+    <div id="history"></div>
+
+    <button id="settingsButton">⚙ Settings</button>
 
   </aside>
 
-  <main class="main">
+  <main id="main">
 
-    <header class="topbar">
-      <button class="menu" id="menu">☰</button>
-      <div class="top-title">NZPXY AI</div>
-      <div class="status" id="modelStatus">Llama not loaded</div>
+    <header>
+      <button id="menuButton">☰</button>
+      <div id="headerTitle">NZPXY AI</div>
+      <div id="status">Llama not loaded</div>
     </header>
 
-    <div class="messages" id="messages">
+    <section id="messages">
 
       <div class="welcome" id="welcome">
-        <div class="welcome-logo">N</div>
-        <h1>Hey! I'm <span>NZPXY AI.</span></h1>
+        <h1>Hey! I'm NZPXY AI.</h1>
         <p>What can I help you with today?</p>
+      </div>
+
+    </section>
+
+    <div id="bottom">
+
+      <form id="inputArea">
+        <input
+          id="prompt"
+          autocomplete="off"
+          placeholder="Message NZPXY AI..."
+        >
+        <button id="send" type="submit">➤</button>
+      </form>
+
+      <div id="progress"></div>
+
+      <div id="footer">
+        NZPXY AI • Powered by NZPXY
       </div>
 
     </div>
 
-    <div class="input-area">
+    <div id="settings">
 
-      <form class="chat-form" id="chatForm">
-        <input
-          id="prompt"
-          type="text"
-          placeholder="Message NZPXY AI..."
-          autocomplete="off"
-        >
-        <button class="send" type="submit">➤</button>
-      </form>
+      <div class="settings-card">
 
-      <div class="footer-note">
-        NZPXY AI • Powered by local Llama
+        <div class="settings-top">
+          <h2>Settings</h2>
+          <button id="closeSettings">×</button>
+        </div>
+
+        <div class="section">ACCENT COLOUR</div>
+
+        <div class="colors">
+          <button class="color" data-color="#5795ff"
+            style="background:#5795ff"></button>
+          <button class="color" data-color="#a56cff"
+            style="background:#a56cff"></button>
+          <button class="color" data-color="#00b894"
+            style="background:#00b894"></button>
+          <button class="color" data-color="#ff784f"
+            style="background:#ff784f"></button>
+          <button class="color" data-color="#e84393"
+            style="background:#e84393"></button>
+        </div>
+
+        <div class="section">AI MODEL</div>
+
+        <div class="model-info">
+          <strong>Llama 3.2 1B Instruct</strong><br>
+          Runs locally using WebLLM and WebGPU.<br>
+          No AI API key required.
+        </div>
+
       </div>
 
     </div>
@@ -510,499 +442,145 @@ button {
 
 </div>
 
-<aside class="settings" id="settings">
-
-  <div class="settings-header">
-    <strong>Settings</strong>
-    <button id="closeSettings">×</button>
-  </div>
-
-  <div class="section-label">ACCENT COLOUR</div>
-
-  <div class="colours">
-    <button class="colour" data-color="#64b5ff"
-      style="background:#64b5ff"></button>
-    <button class="colour" data-color="#a78bfa"
-      style="background:#a78bfa"></button>
-    <button class="colour" data-color="#4ade80"
-      style="background:#4ade80"></button>
-    <button class="colour" data-color="#fb7185"
-      style="background:#fb7185"></button>
-    <button class="colour" data-color="#fbbf24"
-      style="background:#fbbf24"></button>
-    <button class="colour" data-color="#ffffff"
-      style="background:#ffffff"></button>
-  </div>
-
-  <div class="model-info">
-    <strong>AI MODEL</strong>
-    <p>Llama 3.2 1B Instruct</p>
-    <p>Runs locally using WebLLM and WebGPU.</p>
-    <p>No AI API key required.</p>
-  </div>
-
-</aside>
-
 <script type="module">
-
-/* ELEMENTS */
 
 const messages = document.getElementById("messages");
 const promptBox = document.getElementById("prompt");
 const historyBox = document.getElementById("history");
 const sidebar = document.getElementById("sidebar");
 const settings = document.getElementById("settings");
-const modelStatus = document.getElementById("modelStatus");
+const statusText = document.getElementById("status");
+const progress = document.getElementById("progress");
 
+const MODEL_ID =
+  "Llama-3.2-1B-Instruct-q4f16_1-MLC";
+
+let engine = null;
+let loading = false;
+let currentChat = [];
 let chats = [];
 
 try {
-  chats = JSON.parse(localStorage.getItem("nzpxy-chats") || "[]");
+  chats = JSON.parse(
+    localStorage.getItem("nzpxy-chats") || "[]"
+  );
+
   if (!Array.isArray(chats)) chats = [];
 } catch {
   chats = [];
 }
 
-let currentChat = [];
-let activeChatId = null;
-let engine = null;
-let enginePromise = null;
-let busy = false;
-
-const MODEL_ID =
-  "Llama-3.2-1B-Instruct-q4f16_1-MLC";
-
-/* CHAT HISTORY */
-
-function createId() {
-  return Date.now().toString() +
-    Math.random().toString(36).slice(2);
+function saveChats() {
+  localStorage.setItem(
+    "nzpxy-chats",
+    JSON.stringify(chats.slice(0, 30))
+  );
 }
 
 function showWelcome() {
   messages.innerHTML = `
-    <div class="welcome" id="welcome">
-      <div class="welcome-logo">N</div>
-      <h1>Hey! I'm <span>NZPXY AI.</span></h1>
+    <div class="welcome">
+      <h1>Hey! I'm NZPXY AI.</h1>
       <p>What can I help you with today?</p>
-    </div>`;
+    </div>
+  `;
 }
 
-function addMessage(text, who) {
-  const welcome = document.getElementById("welcome");
-  if (welcome) welcome.remove();
+function addMessage(text, role) {
+  const div = document.createElement("div");
 
-  const bubble = document.createElement("div");
-  bubble.className = "message " + who;
+  div.className = "message " + role;
+  div.textContent = text;
 
-  if (who === "bot") {
-    const label = document.createElement("div");
-    label.className = "bot-label";
-    label.textContent = "NZPXY AI";
-    bubble.appendChild(label);
-  }
-
-  const content = document.createElement("div");
-  content.textContent = text;
-  bubble.appendChild(content);
-
-  messages.appendChild(bubble);
+  messages.appendChild(div);
   messages.scrollTop = messages.scrollHeight;
-}
 
-function saveChats() {
-  try {
-    localStorage.setItem(
-      "nzpxy-chats",
-      JSON.stringify(chats)
-    );
-  } catch (error) {
-    console.warn("Could not save chats:", error);
-  }
-
-  renderHistory();
-}
-
-function saveCurrentChat() {
-  if (!currentChat.length) return;
-
-  const first = currentChat.find(m => m.who === "user");
-  if (!first) return;
-
-  let chat = chats.find(c => c.id === activeChatId);
-
-  if (!chat) {
-    activeChatId = createId();
-
-    chat = {
-      id: activeChatId,
-      title: first.text.slice(0, 30),
-      messages: []
-    };
-
-    chats.unshift(chat);
-  }
-
-  chat.messages = [...currentChat];
-  chat.title = first.text.slice(0, 30);
-
-  chats = chats.slice(0, 30);
-  saveChats();
+  return div;
 }
 
 function renderHistory() {
   historyBox.innerHTML = "";
 
-  chats.forEach(chat => {
-    const button = document.createElement("button");
-    button.textContent =
-      "▢ " + (chat.title || "New conversation");
+  chats.forEach((chat, index) => {
+    const item = document.createElement("div");
 
-    button.onclick = () => loadChat(chat.id);
-    historyBox.appendChild(button);
+    item.className = "history-item";
+    item.textContent = chat.title || "New chat";
+
+    item.addEventListener("click", () => {
+      loadChat(index);
+    });
+
+    historyBox.appendChild(item);
   });
 }
 
-function loadChat(id) {
-  const chat = chats.find(c => c.id === id);
-  if (!chat) return;
+function saveCurrentChat() {
+  if (!currentChat.length) return;
 
-  activeChatId = id;
-  currentChat = [...chat.messages];
+  const existing = chats.findIndex(
+    chat => chat.id === currentChat[0].chatId
+  );
 
-  messages.innerHTML = "";
+  const chat = {
+    id: currentChat[0].chatId,
+    title: currentChat.find(m => m.role === "user")
+      ?.content.slice(0, 35) || "New chat",
+    messages: currentChat
+  };
 
-  currentChat.forEach(m => {
-    addMessage(m.text, m.who);
-  });
-
-  if (window.innerWidth <= 650) {
-    sidebar.classList.add("closed");
+  if (existing >= 0) {
+    chats[existing] = chat;
+  } else {
+    chats.unshift(chat);
   }
+
+  chats = chats.slice(0, 30);
+
+  saveChats();
+  renderHistory();
 }
 
 function newChat() {
   currentChat = [];
-  activeChatId = null;
-
   showWelcome();
-  promptBox.focus();
-
-  if (window.innerWidth <= 650) {
-    sidebar.classList.add("closed");
-  }
+  promptBox.value = "";
 }
 
-/* WEATHER */
+function loadChat(index) {
+  const chat = chats[index];
 
-function weatherDescription(code) {
-  const descriptions = {
-    0:"Clear sky ☀️",
-    1:"Mainly clear 🌤️",
-    2:"Partly cloudy ⛅",
-    3:"Overcast ☁️",
-    45:"Foggy 🌫️",
-    48:"Foggy 🌫️",
-    51:"Light drizzle 🌦️",
-    53:"Drizzle 🌦️",
-    55:"Heavy drizzle 🌧️",
-    61:"Light rain 🌧️",
-    63:"Rain 🌧️",
-    65:"Heavy rain 🌧️",
-    71:"Light snow ❄️",
-    73:"Snow ❄️",
-    75:"Heavy snow ❄️",
-    80:"Rain showers 🌦️",
-    81:"Rain showers 🌧️",
-    82:"Heavy rain showers ⛈️",
-    95:"Thunderstorm ⛈️",
-    96:"Thunderstorm with hail ⛈️",
-    99:"Severe thunderstorm ⛈️"
-  };
+  if (!chat) return;
 
-  return descriptions[code] || "Unknown conditions";
-}
+  currentChat = chat.messages || [];
 
-async function getWeather(city) {
-  try {
-    const geoURL =
-      "https://geocoding-api.open-meteo.com/v1/search?name=" +
-      encodeURIComponent(city) +
-      "&count=1&language=en&format=json";
+  messages.innerHTML = "";
 
-    const geoResponse = await fetch(geoURL);
-
-    if (!geoResponse.ok) {
-      throw new Error("Location search failed.");
-    }
-
-    const geoData = await geoResponse.json();
-
-    if (!geoData.results || !geoData.results.length) {
-      return "I couldn't find that city. Check its spelling.";
-    }
-
-    const place = geoData.results[0];
-
-    const weatherURL =
-      "https://api.open-meteo.com/v1/forecast" +
-      "?latitude=" + place.latitude +
-      "&longitude=" + place.longitude +
-      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m" +
-      "&timezone=auto";
-
-    const weatherResponse = await fetch(weatherURL);
-
-    if (!weatherResponse.ok) {
-      throw new Error("Weather service unavailable.");
-    }
-
-    const weatherData = await weatherResponse.json();
-    const current = weatherData.current;
-    const units = weatherData.current_units;
-
-    return `🌦️ WEATHER IN ${place.name.toUpperCase()}
-
-${weatherDescription(current.weather_code)}
-
-🌡️ Temperature: ${current.temperature_2m}${units.temperature_2m}
-🥵 Feels like: ${current.apparent_temperature}${units.apparent_temperature}
-💧 Humidity: ${current.relative_humidity_2m}${units.relative_humidity_2m}
-💨 Wind speed: ${current.wind_speed_10m} ${units.wind_speed_10m}
-
-📍 ${place.name}, ${place.country}
-
-Updated: ${current.time}
-
-Source: Open-Meteo`;
-
-  } catch (error) {
-    console.error(error);
-    return "I couldn't get live weather right now. Please try again.";
-  }
-}
-
-/* LLAMA BRAIN */
-
-async function loadLlama(typing) {
-  if (engine) return engine;
-
-  if (!navigator.gpu) {
-    throw new Error("WebGPU is not available.");
-  }
-
-  if (!enginePromise) {
-    enginePromise = (async () => {
-      try {
-        typing.textContent = "Connecting to WebLLM...";
-
-        const webllm = await import(
-          "https://esm.run/@mlc-ai/web-llm"
-        );
-
-        const available =
-          webllm.prebuiltAppConfig.model_list.some(
-            model => model.model_id === MODEL_ID
-          );
-
-        if (!available) {
-          throw new Error(
-            "Model not found in this WebLLM version."
-          );
-        }
-
-        modelStatus.textContent = "Loading Llama...";
-
-        const loadedEngine =
-          await webllm.CreateMLCEngine(
-            MODEL_ID,
-            {
-              initProgressCallback: progress => {
-                const percent = Math.round(
-                  (progress.progress || 0) * 100
-                );
-
-                typing.textContent =
-                  progress.text ||
-                  `Loading Llama... ${percent}%`;
-              }
-            }
-          );
-
-        engine = loadedEngine;
-        modelStatus.textContent = "Llama ready";
-
-        return engine;
-
-      } catch (error) {
-        enginePromise = null;
-        modelStatus.textContent = "Llama not loaded";
-        throw error;
-      }
-    })();
-  }
-
-  return await enginePromise;
-}
-
-async function askLlama(text, typing) {
-  const llama = await loadLlama(typing);
-
-  typing.textContent = "Llama is thinking...";
-
-  const conversation = currentChat
-    .slice(-12)
-    .map(message => ({
-      role: message.who === "user"
-        ? "user"
-        : "assistant",
-      content: message.text
-    }));
-
-  const response =
-    await llama.chat.completions.create({
-      messages: [
-        {
-          role: "system",
-          content:
-            "You are NZPXY AI, a helpful and friendly AI assistant. " +
-            "Your creator is NZPXY. Answer clearly and honestly. " +
-            "Do not pretend to know live facts without a reliable source."
-        },
-        ...conversation
-      ],
-      temperature:0.7,
-      max_tokens:500
-    });
-
-  return response.choices[0].message.content ||
-    "I couldn't generate an answer. Please try again.";
-}
-
-/* CHAT BRAIN */
-
-async function replyTo(text, typing) {
-  const lower = text.toLowerCase();
-
-  if (
-    lower.includes("weather") ||
-    lower.includes("temperature") ||
-    lower.includes("forecast")
-  ) {
-    const match = text.match(
-      /(?:weather|temperature|forecast)\s+(?:in|at|for)\s+(.+)/i
+  currentChat.forEach(message => {
+    addMessage(
+      message.content,
+      message.role === "user" ? "user" : "bot"
     );
-
-    if (!match) {
-      return "Which city would you like the weather for? 🌦️";
-    }
-
-    const city = match[1].replace(/[?.!,]+$/, "").trim();
-
-    if (!city) {
-      return "Tell me the city name. Example: Weather in Nashik.";
-    }
-
-    return await getWeather(city);
-  }
-
-  if (
-    lower.includes("who created") ||
-    lower.includes("who made you")
-  ) {
-    return "I WAS CREATED BY NZPXY! 🚀";
-  }
-
-  return await askLlama(text, typing);
-}
-
-/* SEND MESSAGE */
-
-document.getElementById("chatForm")
-  .addEventListener("submit", async event => {
-
-    event.preventDefault();
-
-    if (busy) return;
-
-    const text = promptBox.value.trim();
-    if (!text) return;
-
-    busy = true;
-
-    currentChat.push({
-      text,
-      who:"user"
-    });
-
-    promptBox.value = "";
-    addMessage(text, "user");
-
-    const typing = document.createElement("div");
-    typing.className = "typing";
-    typing.innerHTML =
-      "<span></span><span></span><span></span>";
-
-    messages.appendChild(typing);
-    messages.scrollTop = messages.scrollHeight;
-
-    try {
-      const answer = await replyTo(text, typing);
-
-      typing.remove();
-
-      currentChat.push({
-        text:answer,
-        who:"bot"
-      });
-
-      addMessage(answer, "bot");
-      saveCurrentChat();
-
-    } catch (error) {
-      console.error(error);
-
-      typing.remove();
-
-      const answer =
-        "I couldn't start my Llama brain. " +
-        "Check your internet connection, WebGPU support " +
-        "and available device memory. Details: " +
-        error.message;
-
-      currentChat.push({
-        text:answer,
-        who:"bot"
-      });
-
-      addMessage(answer, "bot");
-      saveCurrentChat();
-
-    } finally {
-      busy = false;
-      promptBox.focus();
-    }
   });
 
-/* BUTTONS */
+  sidebar.classList.add("closed");
+}
 
 document.getElementById("newChat").onclick = newChat;
 
-document.getElementById("menu").onclick = () => {
+document.getElementById("menuButton").onclick = () => {
   sidebar.classList.toggle("closed");
 };
 
-document.getElementById("openSettings").onclick = () => {
-  settings.classList.toggle("open");
+document.getElementById("settingsButton").onclick = () => {
+  settings.classList.add("open");
 };
 
 document.getElementById("closeSettings").onclick = () => {
   settings.classList.remove("open");
 };
 
-/* ACCENT COLOURS */
-
-document.querySelectorAll(".colour").forEach(button => {
+document.querySelectorAll(".color").forEach(button => {
   button.onclick = () => {
     const color = button.dataset.color;
 
@@ -1015,19 +593,251 @@ document.querySelectorAll(".colour").forEach(button => {
   };
 });
 
-try {
-  const savedColor =
-    localStorage.getItem("nzpxy-accent");
+const savedAccent = localStorage.getItem("nzpxy-accent");
 
-  if (savedColor) {
-    document.documentElement.style.setProperty(
-      "--accent",
-      savedColor
-    );
-  }
-} catch (error) {
-  console.warn("Could not load saved colour.");
+if (savedAccent) {
+  document.documentElement.style.setProperty(
+    "--accent",
+    savedAccent
+  );
 }
+
+// LOAD LOCAL LLAMA
+
+async function loadLlama() {
+
+  if (engine || loading) return engine;
+
+  loading = true;
+  statusText.textContent = "Loading Llama...";
+  progress.textContent = "Preparing your AI brain...";
+
+  try {
+
+    if (!navigator.gpu) {
+      throw new Error(
+        "WebGPU is unavailable in this browser."
+      );
+    }
+
+    const webllm = await import(
+      "https://esm.run/@mlc-ai/web-llm"
+    );
+
+    engine = await webllm.CreateMLCEngine(
+      MODEL_ID,
+      {
+        initProgressCallback: report => {
+          const percent = Math.round(
+            (report.progress || 0) * 100
+          );
+
+          progress.textContent =
+            report.text || `Loading AI: ${percent}%`;
+        }
+      }
+    );
+
+    statusText.textContent = "Llama ready";
+    progress.textContent = "";
+
+    return engine;
+
+  } catch (error) {
+
+    engine = null;
+
+    statusText.textContent = "Llama not loaded";
+    progress.textContent = error.message;
+
+    throw error;
+
+  } finally {
+    loading = false;
+  }
+}
+
+// WEATHER
+
+async function getWeather(city) {
+
+  const geoResponse = await fetch(
+    "https://geocoding-api.open-meteo.com/v1/search?name=" +
+    encodeURIComponent(city) +
+    "&count=1&language=en&format=json"
+  );
+
+  const geo = await geoResponse.json();
+
+  if (!geo.results || !geo.results.length) {
+    return "I couldn't find that city. Check the spelling.";
+  }
+
+  const place = geo.results[0];
+
+  const weatherResponse = await fetch(
+    "https://api.open-meteo.com/v1/forecast?" +
+    `latitude=${place.latitude}` +
+    `&longitude=${place.longitude}` +
+    "&current=temperature_2m,relative_humidity_2m," +
+    "apparent_temperature,wind_speed_10m,weather_code" +
+    "&timezone=auto"
+  );
+
+  const data = await weatherResponse.json();
+  const weather = data.current;
+
+  const conditions = {
+    0: "Clear sky",
+    1: "Mainly clear",
+    2: "Partly cloudy",
+    3: "Cloudy",
+    45: "Foggy",
+    48: "Foggy",
+    51: "Light drizzle",
+    53: "Drizzle",
+    55: "Heavy drizzle",
+    61: "Light rain",
+    63: "Rain",
+    65: "Heavy rain",
+    71: "Light snow",
+    73: "Snow",
+    75: "Heavy snow",
+    80: "Rain showers",
+    81: "Rain showers",
+    82: "Heavy rain showers",
+    95: "Thunderstorm"
+  };
+
+  return (
+    `Weather in ${place.name}, ${place.country}:\n\n` +
+    `🌡 Temperature: ${weather.temperature_2m}°C\n` +
+    `Feels like: ${weather.apparent_temperature}°C\n` +
+    `Condition: ${conditions[weather.weather_code] || "Unknown"}\n` +
+    `Humidity: ${weather.relative_humidity_2m}%\n` +
+    `Wind speed: ${weather.wind_speed_10m} km/h`
+  );
+}
+
+function getWeatherCity(text) {
+  const match = text.match(
+    /weather(?:\s+(?:in|at|for))\s+(.+)/i
+  );
+
+  return match ? match[1].replace(/[?.!]+$/, "").trim() : null;
+}
+
+// AI RESPONSE
+
+async function askLlama() {
+
+  await loadLlama();
+
+  const response = await engine.chat.completions.create({
+
+    messages: [
+      {
+        role: "system",
+        content:
+          "You are NZPXY AI, created by NZPXY. " +
+          "Your name is NZPXY AI. Be helpful, friendly, " +
+          "accurate and honest. Never pretend to know " +
+          "something you do not know. Keep answers clear."
+      },
+
+      ...currentChat
+        .filter(m => m.role === "user" || m.role === "assistant")
+        .slice(-16)
+        .map(m => ({
+          role: m.role,
+          content: m.content
+        }))
+    ],
+
+    temperature: 0.7,
+    max_tokens: 700
+
+  });
+
+  return response.choices[0].message.content;
+}
+
+// SEND MESSAGE
+
+document.getElementById("inputArea").addEventListener(
+  "submit",
+  async event => {
+
+    event.preventDefault();
+
+    const text = promptBox.value.trim();
+
+    if (!text) return;
+
+    promptBox.value = "";
+
+    const welcome = document.querySelector(".welcome");
+
+    if (welcome) welcome.remove();
+
+    addMessage(text, "user");
+
+    const chatId =
+      currentChat[0]?.chatId || Date.now();
+
+    currentChat.push({
+      role: "user",
+      content: text,
+      chatId
+    });
+
+    saveCurrentChat();
+
+    const typing = addMessage("•••", "bot");
+    typing.classList.add("typing");
+
+    try {
+
+      let answer;
+
+      const city = getWeatherCity(text);
+
+      if (city) {
+
+        answer = await getWeather(city);
+
+      } else {
+
+        answer = await askLlama();
+
+      }
+
+      typing.classList.remove("typing");
+      typing.textContent = answer;
+
+      currentChat.push({
+        role: "assistant",
+        content: answer,
+        chatId
+      });
+
+      saveCurrentChat();
+
+    } catch (error) {
+
+      typing.classList.remove("typing");
+
+      typing.textContent =
+        "I couldn't complete that request. " +
+        "Please check your connection or try again.\n\n" +
+        error.message;
+
+    }
+
+    messages.scrollTop = messages.scrollHeight;
+
+  }
+);
 
 renderHistory();
 
