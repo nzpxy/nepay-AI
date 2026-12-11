@@ -3,12 +3,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#070b14">
 
 <title>NZPXY AI</title>
 <meta name="description" content="NZPXY AI - Powered by NZPXY">
-
 <meta property="og:title" content="NZPXY AI">
 <meta property="og:description" content="AI powered by NZPXY">
 <meta property="og:url" content="https://nzpxy.github.io/nepay-AI/?source=nzpxy">
@@ -24,9 +23,7 @@
   --muted: #8493aa;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -40,13 +37,8 @@ body {
     linear-gradient(135deg, #070b14, #050608 75%);
 }
 
-button, input {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
+button, input { font: inherit; }
+button { cursor: pointer; }
 
 #app {
   display: flex;
@@ -56,18 +48,15 @@ button {
 #sidebar {
   width: 260px;
   flex-shrink: 0;
-  background: rgba(5, 9, 17, .88);
+  background: rgba(5,9,17,.92);
   border-right: 1px solid var(--border);
   padding: 18px;
   display: flex;
   flex-direction: column;
-  transition: .25s;
   z-index: 5;
 }
 
-#sidebar.closed {
-  display: none;
-}
+#sidebar.closed { display: none; }
 
 .logo {
   font-size: 23px;
@@ -111,9 +100,7 @@ button {
   font-size: 13px;
 }
 
-.history-item:hover {
-  background: #142137;
-}
+.history-item:hover { background: #142137; }
 
 #settingsButton {
   padding: 12px;
@@ -148,10 +135,7 @@ header {
   font-size: 23px;
 }
 
-#headerTitle {
-  font-weight: bold;
-  font-size: 16px;
-}
+#headerTitle { font-weight: bold; }
 
 #status {
   margin-left: auto;
@@ -179,9 +163,7 @@ header {
   margin-bottom: 10px;
 }
 
-.welcome p {
-  color: var(--muted);
-}
+.welcome p { color: var(--muted); }
 
 .message {
   max-width: 850px;
@@ -202,7 +184,7 @@ header {
 
 .bot {
   align-self: flex-start;
-  background: rgba(16, 27, 44, .92);
+  background: rgba(16,27,44,.92);
   border: 1px solid var(--border);
   border-bottom-left-radius: 4px;
 }
@@ -230,7 +212,7 @@ header {
   padding: 9px;
   border: 1px solid var(--border);
   border-radius: 16px;
-  background: rgba(13, 23, 39, .95);
+  background: rgba(13,23,39,.95);
 }
 
 #prompt {
@@ -260,6 +242,13 @@ header {
   color: var(--muted);
 }
 
+#progress {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  margin-top: 8px;
+}
+
 #settings {
   display: none;
   position: absolute;
@@ -271,9 +260,7 @@ header {
   padding: 15px;
 }
 
-#settings.open {
-  display: flex;
-}
+#settings.open { display: flex; }
 
 .settings-card {
   background: #0c1524;
@@ -319,13 +306,6 @@ header {
   color: #bdcce0;
 }
 
-#progress {
-  color: var(--muted);
-  font-size: 12px;
-  text-align: center;
-  margin-top: 8px;
-}
-
 @media(max-width:600px) {
   #sidebar {
     position: absolute;
@@ -333,86 +313,58 @@ header {
     width: 270px;
   }
 
-  #sidebar.closed {
-    display: none;
-  }
+  #sidebar.closed { display: none; }
 
-  #messages {
-    padding: 18px 13px;
-  }
-
-  #bottom {
-    padding: 10px;
-  }
+  #messages { padding: 18px 13px; }
+  #bottom { padding: 10px; }
 }
 </style>
 </head>
 
 <body>
-
 <div id="app">
 
   <aside id="sidebar">
-
     <div class="logo">NZPXY.</div>
-
     <button id="newChat">＋ New chat</button>
-
     <div class="section">YOUR CHATS</div>
-
     <div id="history"></div>
-
     <button id="settingsButton">⚙ Settings</button>
-
   </aside>
 
   <main id="main">
-
     <header>
       <button id="menuButton">☰</button>
       <div id="headerTitle">NZPXY AI</div>
-      <div id="status">Llama not loaded</div>
+      <div id="status">AI not loaded</div>
     </header>
 
     <section id="messages">
-
-      <div class="welcome" id="welcome">
-        <h1>Hey! I'm NZPXY AI.</h1>
-        <p>What can I help you with today?</p>
+      <div class="welcome">
+        <h1>Hey! I'm NZPXY AI. 👋</h1>
+        <p>What can I help you with today? 🚀</p>
       </div>
-
     </section>
 
     <div id="bottom">
-
       <form id="inputArea">
-        <input
-          id="prompt"
-          autocomplete="off"
-          placeholder="Message NZPXY AI..."
-        >
+        <input id="prompt" autocomplete="off"
+          placeholder="Message NZPXY AI...">
         <button id="send" type="submit">➤</button>
       </form>
 
       <div id="progress"></div>
-
-      <div id="footer">
-        NZPXY AI • Powered by NZPXY
-      </div>
-
+      <div id="footer">NZPXY AI • Powered by NZPXY</div>
     </div>
 
     <div id="settings">
-
       <div class="settings-card">
-
         <div class="settings-top">
           <h2>Settings</h2>
           <button id="closeSettings">×</button>
         </div>
 
         <div class="section">ACCENT COLOUR</div>
-
         <div class="colors">
           <button class="color" data-color="#5795ff"
             style="background:#5795ff"></button>
@@ -427,19 +379,14 @@ header {
         </div>
 
         <div class="section">AI MODEL</div>
-
         <div class="model-info">
           <strong>Llama 3.2 1B Instruct</strong><br>
           Runs locally using WebLLM and WebGPU.<br>
           No AI API key required.
         </div>
-
       </div>
-
     </div>
-
   </main>
-
 </div>
 
 <script type="module">
@@ -452,11 +399,10 @@ const settings = document.getElementById("settings");
 const statusText = document.getElementById("status");
 const progress = document.getElementById("progress");
 
-const MODEL_ID =
-  "Llama-3.2-1B-Instruct-q4f16_1-MLC";
+const MODEL_ID = "Llama-3.2-1B-Instruct-q4f16_1-MLC";
 
 let engine = null;
-let loading = false;
+let enginePromise = null;
 let currentChat = [];
 let chats = [];
 
@@ -464,37 +410,37 @@ try {
   chats = JSON.parse(
     localStorage.getItem("nzpxy-chats") || "[]"
   );
-
   if (!Array.isArray(chats)) chats = [];
 } catch {
   chats = [];
 }
 
 function saveChats() {
-  localStorage.setItem(
-    "nzpxy-chats",
-    JSON.stringify(chats.slice(0, 30))
-  );
+  try {
+    localStorage.setItem(
+      "nzpxy-chats",
+      JSON.stringify(chats.slice(0, 30))
+    );
+  } catch (error) {
+    console.warn("Chat history could not be saved:", error);
+  }
 }
 
 function showWelcome() {
   messages.innerHTML = `
     <div class="welcome">
-      <h1>Hey! I'm NZPXY AI.</h1>
-      <p>What can I help you with today?</p>
+      <h1>Hey! I'm NZPXY AI. 👋</h1>
+      <p>What can I help you with today? 🚀</p>
     </div>
   `;
 }
 
 function addMessage(text, role) {
   const div = document.createElement("div");
-
   div.className = "message " + role;
   div.textContent = text;
-
   messages.appendChild(div);
   messages.scrollTop = messages.scrollHeight;
-
   return div;
 }
 
@@ -503,14 +449,10 @@ function renderHistory() {
 
   chats.forEach((chat, index) => {
     const item = document.createElement("div");
-
     item.className = "history-item";
     item.textContent = chat.title || "New chat";
 
-    item.addEventListener("click", () => {
-      loadChat(index);
-    });
-
+    item.onclick = () => loadChat(index);
     historyBox.appendChild(item);
   });
 }
@@ -518,16 +460,16 @@ function renderHistory() {
 function saveCurrentChat() {
   if (!currentChat.length) return;
 
-  const existing = chats.findIndex(
-    chat => chat.id === currentChat[0].chatId
-  );
+  const id = currentChat[0].chatId;
 
   const chat = {
-    id: currentChat[0].chatId,
+    id,
     title: currentChat.find(m => m.role === "user")
       ?.content.slice(0, 35) || "New chat",
     messages: currentChat
   };
+
+  const existing = chats.findIndex(c => c.id === id);
 
   if (existing >= 0) {
     chats[existing] = chat;
@@ -536,7 +478,6 @@ function saveCurrentChat() {
   }
 
   chats = chats.slice(0, 30);
-
   saveChats();
   renderHistory();
 }
@@ -549,11 +490,9 @@ function newChat() {
 
 function loadChat(index) {
   const chat = chats[index];
-
   if (!chat) return;
 
   currentChat = chat.messages || [];
-
   messages.innerHTML = "";
 
   currentChat.forEach(message => {
@@ -565,6 +504,8 @@ function loadChat(index) {
 
   sidebar.classList.add("closed");
 }
+
+// SIDEBAR AND SETTINGS
 
 document.getElementById("newChat").onclick = newChat;
 
@@ -585,8 +526,7 @@ document.querySelectorAll(".color").forEach(button => {
     const color = button.dataset.color;
 
     document.documentElement.style.setProperty(
-      "--accent",
-      color
+      "--accent", color
     );
 
     localStorage.setItem("nzpxy-accent", color);
@@ -597,22 +537,25 @@ const savedAccent = localStorage.getItem("nzpxy-accent");
 
 if (savedAccent) {
   document.documentElement.style.setProperty(
-    "--accent",
-    savedAccent
+    "--accent", savedAccent
   );
 }
 
-// LOAD LOCAL LLAMA
+// LOAD LLAMA
 
 async function loadLlama() {
+  if (engine) return engine;
+  if (enginePromise) return enginePromise;
 
-  if (engine || loading) return engine;
+  enginePromise = (async () => {
+    statusText.textContent = "Preparing AI...";
+    progress.textContent = "Checking WebGPU...";
 
-  loading = true;
-  statusText.textContent = "Loading Llama...";
-  progress.textContent = "Preparing your AI brain...";
-
-  try {
+    if (!window.isSecureContext) {
+      throw new Error(
+        "Secure connection required. Open the HTTPS website."
+      );
+    }
 
     if (!navigator.gpu) {
       throw new Error(
@@ -620,9 +563,31 @@ async function loadLlama() {
       );
     }
 
+    const adapter = await navigator.gpu.requestAdapter();
+
+    if (!adapter) {
+      throw new Error(
+        "No compatible GPU adapter was found."
+      );
+    }
+
+    progress.textContent = "Connecting to Llama...";
+
     const webllm = await import(
       "https://esm.run/@mlc-ai/web-llm"
     );
+
+    const available = webllm.prebuiltAppConfig.model_list
+      .some(model => model.model_id === MODEL_ID);
+
+    if (!available) {
+      throw new Error(
+        "This Llama model is not in the current WebLLM model list."
+      );
+    }
+
+    progress.textContent =
+      "Downloading and preparing the AI model. This can take a while...";
 
     engine = await webllm.CreateMLCEngine(
       MODEL_ID,
@@ -638,44 +603,57 @@ async function loadLlama() {
       }
     );
 
-    statusText.textContent = "Llama ready";
+    statusText.textContent = "Llama ready ✓";
     progress.textContent = "";
 
     return engine;
+  })();
 
+  try {
+    return await enginePromise;
   } catch (error) {
-
     engine = null;
+    statusText.textContent = "AI not loaded";
 
-    statusText.textContent = "Llama not loaded";
-    progress.textContent = error.message;
+    const detail = String(error?.message || error);
+
+    if (
+      /mapAsync|device lost|out of memory|memory/i.test(detail)
+    ) {
+      progress.textContent =
+        "GPU memory problem. The iPad may not have enough available memory for this model.";
+    } else {
+      progress.textContent = "AI loading failed: " + detail;
+    }
 
     throw error;
-
   } finally {
-    loading = false;
+    enginePromise = null;
   }
 }
 
 // WEATHER
 
 async function getWeather(city) {
-
   const geoResponse = await fetch(
     "https://geocoding-api.open-meteo.com/v1/search?name=" +
     encodeURIComponent(city) +
     "&count=1&language=en&format=json"
   );
 
+  if (!geoResponse.ok) {
+    throw new Error("Weather location search failed.");
+  }
+
   const geo = await geoResponse.json();
 
-  if (!geo.results || !geo.results.length) {
-    return "I couldn't find that city. Check the spelling.";
+  if (!geo.results?.length) {
+    return "I couldn't find that city. Check the spelling. 🌍";
   }
 
   const place = geo.results[0];
 
-  const weatherResponse = await fetch(
+  const response = await fetch(
     "https://api.open-meteo.com/v1/forecast?" +
     `latitude=${place.latitude}` +
     `&longitude=${place.longitude}` +
@@ -684,38 +662,42 @@ async function getWeather(city) {
     "&timezone=auto"
   );
 
-  const data = await weatherResponse.json();
+  if (!response.ok) {
+    throw new Error("Weather service is unavailable.");
+  }
+
+  const data = await response.json();
   const weather = data.current;
 
   const conditions = {
-    0: "Clear sky",
-    1: "Mainly clear",
-    2: "Partly cloudy",
-    3: "Cloudy",
-    45: "Foggy",
-    48: "Foggy",
-    51: "Light drizzle",
-    53: "Drizzle",
-    55: "Heavy drizzle",
-    61: "Light rain",
-    63: "Rain",
-    65: "Heavy rain",
-    71: "Light snow",
-    73: "Snow",
-    75: "Heavy snow",
-    80: "Rain showers",
-    81: "Rain showers",
-    82: "Heavy rain showers",
-    95: "Thunderstorm"
+    0: "Clear sky ☀️",
+    1: "Mainly clear 🌤️",
+    2: "Partly cloudy ⛅",
+    3: "Cloudy ☁️",
+    45: "Foggy 🌫️",
+    48: "Foggy 🌫️",
+    51: "Light drizzle 🌦️",
+    53: "Drizzle 🌦️",
+    55: "Heavy drizzle 🌧️",
+    61: "Light rain 🌧️",
+    63: "Rain 🌧️",
+    65: "Heavy rain 🌧️",
+    71: "Light snow ❄️",
+    73: "Snow ❄️",
+    75: "Heavy snow ❄️",
+    80: "Rain showers 🌦️",
+    81: "Rain showers 🌦️",
+    82: "Heavy rain showers 🌧️",
+    95: "Thunderstorm ⛈️"
   };
 
   return (
-    `Weather in ${place.name}, ${place.country}:\n\n` +
-    `🌡 Temperature: ${weather.temperature_2m}°C\n` +
-    `Feels like: ${weather.apparent_temperature}°C\n` +
-    `Condition: ${conditions[weather.weather_code] || "Unknown"}\n` +
-    `Humidity: ${weather.relative_humidity_2m}%\n` +
-    `Wind speed: ${weather.wind_speed_10m} km/h`
+    `🌍 Weather in ${place.name}, ${place.country}\n\n` +
+    `🌡️ Temperature: ${weather.temperature_2m}°C\n` +
+    `🤔 Feels like: ${weather.apparent_temperature}°C\n` +
+    `🌥️ Condition: ${conditions[weather.weather_code] || "Unknown"}\n` +
+    `💧 Humidity: ${weather.relative_humidity_2m}%\n` +
+    `💨 Wind speed: ${weather.wind_speed_10m} km/h`
   );
 }
 
@@ -724,39 +706,41 @@ function getWeatherCity(text) {
     /weather(?:\s+(?:in|at|for))\s+(.+)/i
   );
 
-  return match ? match[1].replace(/[?.!]+$/, "").trim() : null;
+  return match
+    ? match[1].replace(/[?.!]+$/, "").trim()
+    : null;
 }
 
-// AI RESPONSE
+// AI PERSONALITY
 
 async function askLlama() {
-
   await loadLlama();
 
-  const response = await engine.chat.completions.create({
+  const conversation = currentChat
+    .slice(-16)
+    .map(message => ({
+      role: message.role,
+      content: message.content
+    }));
 
+  const response = await engine.chat.completions.create({
     messages: [
       {
         role: "system",
         content:
           "You are NZPXY AI, created by NZPXY. " +
-          "Your name is NZPXY AI. Be helpful, friendly, " +
-          "accurate and honest. Never pretend to know " +
-          "something you do not know. Keep answers clear."
+          "Your name is NZPXY AI. " +
+          "Be friendly, clever, expressive and helpful. " +
+          "Use emojis naturally in your answers, such as 😊 🔥 🚀 💡 🌟 🎮. " +
+          "Use emojis when they fit, but do not overload every sentence. " +
+          "Give clear, useful answers. " +
+          "Be honest when you do not know something. " +
+          "Do not claim to have live information unless it is provided."
       },
-
-      ...currentChat
-        .filter(m => m.role === "user" || m.role === "assistant")
-        .slice(-16)
-        .map(m => ({
-          role: m.role,
-          content: m.content
-        }))
+      ...conversation
     ],
-
     temperature: 0.7,
-    max_tokens: 700
-
+    max_tokens: 600
   });
 
   return response.choices[0].message.content;
@@ -767,23 +751,17 @@ async function askLlama() {
 document.getElementById("inputArea").addEventListener(
   "submit",
   async event => {
-
     event.preventDefault();
 
     const text = promptBox.value.trim();
-
     if (!text) return;
 
     promptBox.value = "";
 
     const welcome = document.querySelector(".welcome");
-
     if (welcome) welcome.remove();
 
-    addMessage(text, "user");
-
-    const chatId =
-      currentChat[0]?.chatId || Date.now();
+    const chatId = currentChat[0]?.chatId || Date.now();
 
     currentChat.push({
       role: "user",
@@ -791,26 +769,18 @@ document.getElementById("inputArea").addEventListener(
       chatId
     });
 
+    addMessage(text, "user");
     saveCurrentChat();
 
     const typing = addMessage("•••", "bot");
     typing.classList.add("typing");
 
     try {
-
-      let answer;
-
       const city = getWeatherCity(text);
 
-      if (city) {
-
-        answer = await getWeather(city);
-
-      } else {
-
-        answer = await askLlama();
-
-      }
+      const answer = city
+        ? await getWeather(city)
+        : await askLlama();
 
       typing.classList.remove("typing");
       typing.textContent = answer;
@@ -824,24 +794,29 @@ document.getElementById("inputArea").addEventListener(
       saveCurrentChat();
 
     } catch (error) {
-
       typing.classList.remove("typing");
 
-      typing.textContent =
-        "I couldn't complete that request. " +
-        "Please check your connection or try again.\n\n" +
-        error.message;
+      const detail = String(error?.message || error);
 
+      if (/mapAsync|device lost|out of memory|memory/i.test(detail)) {
+        typing.textContent =
+          "⚠️ My AI brain couldn't access enough GPU memory. " +
+          "Try closing other tabs and apps, then reload NZPXY AI. " +
+          "If it keeps happening, this model may be too large for this iPad.";
+      } else {
+        typing.textContent =
+          "⚠️ I couldn't complete that request. " +
+          "Please check your connection and try again.\n\n" +
+          detail;
+      }
     }
 
     messages.scrollTop = messages.scrollHeight;
-
   }
 );
 
 renderHistory();
 
 </script>
-
 </body>
 </html>
